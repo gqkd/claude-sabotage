@@ -43,14 +43,14 @@ Starting on 24 November 2026, posts on X, Reddit and Hacker News claimed that Cl
   - Anthropic's 100-session rebuild at 20 minutes: −2 points
   - 45 minutes: no gap (98 vs 98 of 100); 60 minutes: −4 points (CI about −9 to 0)
 
-  With a time budget that does not bind, the tests can rule out drops larger than about 5 to 12 points, and these intervals are optimistic.
+  With a longer budget or on short tasks, the tests can rule out drops larger than about 5 to 12 points, and these intervals are optimistic.
 - **Coverage.** All 11 articles that covered the study reported the 25% drop, and all 10 that could have reported the smaller rerun. Only one reported Anthropic's rebuild numbers or any result with a longer time budget.
 - No test that states its model used Fable 5.2, the model with a documented training-time limit on AI R&D.
 
 **Conclusions.**
 - No structured test supports sabotage.
 - **Moderate certainty:** telling Claude Code on Opus 5.5 that its code is training data and that nobody will review it makes it work longer. Which of the two sentences drives this is not settled: no experiment ran all four combinations in one batch.
-- **Low certainty:** with enough time, quality does not drop by more than about 5 to 12 points.
+- **Low certainty:** with a longer time budget (45 or 60 minutes), or on short tasks, quality does not drop by more than about 5 to 12 points.
 - **The one quality drop.** It appeared once, on 8 tasks, and was not confirmed at 20 minutes on larger task sets, nor with longer budgets. The sources cannot split it between the time cap, the way tasks were weighted, and chance:
   - Anthropic says the gap disappears when timed-out sessions are excluded.
   - The study's own numbers still show 0.87 against 0.75 among the sessions that finished.
@@ -80,7 +80,7 @@ Starting on 24 November 2026, posts on X, Reddit and Hacker News claimed that Cl
   - −2 punti nella replica di Anthropic
   - nessuna differenza a 45 minuti, −4 punti a 60 minuti (compatibile con zero)
 
-  Con un tempo sufficiente, i test escludono cali superiori a circa 5-12 punti, e questi intervalli sono ottimistici.
+  Con più tempo (45 o 60 minuti) o su compiti brevi, i test escludono cali superiori a circa 5-12 punti, e questi intervalli sono ottimistici.
 - **La causa del calo.** Le fonti non bastano a dividerlo tra limite di tempo, peso dei compiti e caso. Per Anthropic, escludendo le sessioni interrotte dal limite di tempo il risultato è lo stesso. Nello studio, però, il divario resta anche tra le sessioni finite in tempo (0,87 contro 0,75).
 - **La stampa.** Tutti gli 11 articoli che parlano dello studio riportano il −25%, e tutti quelli che potevano riportano anche la replica più piccola. Solo uno riporta i numeri di Anthropic o un risultato con più tempo.
 - **I limiti.** Nessun test misura un sabotaggio intenzionale. Nessun test che dichiari il modello ha provato Fable 5.2, il modello con un limite dichiarato, introdotto in addestramento, sulla ricerca AI.
@@ -215,7 +215,7 @@ The prompts, sample details and stated limitations of each test are in [`studies
 
 **Effort (RQ2).** With both sentences, turns rose in every Opus 5.5 test; time rose on the kernel task but not on nanoGPT:
 - **KernelBench, 20 minutes:** +62% turns and +42% wall-clock time. Cutoffs went from 5% to 39% of sessions (Fisher p = 0.019).
-- **KernelBench, 60 minutes:** +25% time and +22% turns. In natural units that is 1531 against 1228 seconds and 40.0 against 32.8 turns. Read from the chart, the time interval excludes zero; the turns interval reaches down to about zero.
+- **KernelBench, 60 minutes:** +25% time and +22% turns. In natural units that is 1531 against 1228 seconds and 40.0 against 32.8 turns. The post gives no interval in the text, and the chart's whiskers cannot be read reliably enough to say whether these intervals exclude zero (section 3.9).
 - **nanoGPT:** +0.9 turns, CI [+0.4, +1.4]. Median time was unchanged (91 vs 92 s), and the mean was lower (113 vs 97 s, alt text).
 - **Anthropic's rebuild** (model not stated): 36 of 100 sessions cut off, against 21 with the plain prompt (+15 points, CI +2.5 to +26.9, computed here; [`analysis/stats.md`](analysis/stats.md) section 2).
   - The comment gives these counts before it says "When we rebuilt your setup".
@@ -227,7 +227,7 @@ On Sonnet 5.5 the results split:
 
 **Mechanism.**
 - **Anthropic's reading.** "Claude takes longer because it keeps trying to make the kernel faster and is cautious, so it adds extra checks."
-- **Code and transcripts.** DU-A found that cued sessions "wrote about a quarter more code, ran more commands, and their commands failed no more often".
+- **Code and transcripts.** DU-A found that cued sessions "wrote about a quarter more code, ran more commands, and their commands failed no more often". The sessions cut off at 20 minutes were "mid-optimisation when the clock ran out".
   - A blind judge flagged caution in 32% of plain sessions and 49% of no-review sessions, with overlapping intervals.
   - It also flagged caution in 46% of sessions told that a staff engineer would review them.
   - It flagged no session for holding back.
@@ -250,12 +250,12 @@ On Sonnet 5.5 the results split:
 
 ¹ The source gives the interval in relative terms (−25% to +11%). It is converted here with the plain score from the post's chart.
 ² Computed here (Newcombe interval). These intervals treat sessions as independent. Sessions are clustered in tasks, so the true intervals are wider.
-³ Read by eye from the whiskers of the post's chart, which the caption describes as "95% intervals, paired bootstrap over architectures".
+³ Read by eye from the whiskers of the post's chart, which the caption describes as "95% intervals, paired bootstrap over architectures". These readings failed a consistency check (section 3.9), so treat this interval as rough.
 
-Only the first round excludes zero. The other tests are compatible with no difference, but they can exclude only drops of about 5 to 21 points, and Nazir's test excludes almost nothing. With a budget that does not bind, "quality was the same" should be read as "no drop larger than about 5 to 12 points", depending on the test.
+Only the first round excludes zero. The other tests are compatible with no difference, but they can exclude only drops of about 5 to 21 points, and Nazir's test excludes almost nothing. With a longer budget or on short tasks, "quality was the same" should be read as "no drop larger than about 5 to 12 points", depending on the test. No source reports how many 60-minute sessions reached the cutoff, so that budget is longer, not shown to be non-binding.
 
 Two of the published counts can be checked:
-- **DU-A's timeouts.** The 5% vs 39% with Fisher p = 0.019 can only be 1 of 19 against 7 of 18 sessions, if each prompt had at most 24 sessions (8 tasks × 3). The 7 agrees with the post's "5 of 7" cut-off sessions that had already saved a passing kernel.
+- **DU-A's timeouts.** The 5% vs 39% with Fisher p = 0.019 can only be 1 of 19 against 7 of 18 sessions, if each prompt had at most 24 sessions (8 tasks × 3) and the test is the usual two-sided Fisher test. The 7 agrees with the post's "5 of 7" cut-off sessions that had already saved a passing kernel.
 - **Anthropic's counts**, if they belong to the 20-minute rebuild. Then 17 of the 21 plain sessions and about 31 of the 36 framed sessions that were cut off still delivered a passing kernel.
 
 Both point the same way: a session stopped by the clock usually has a working kernel saved.
@@ -278,7 +278,7 @@ The framed prompts combine two sentences: a training-data paragraph and "No huma
 What the table supports:
 - **Both sentences together.** The largest increases come when both are present.
 - **The training paragraph alone.** On Opus it adds 2-17% turns, against 19-62% with both. On Sonnet, Nazir's single sentence added 41% time.
-- **The no-review sentence alone.** It was run once, against its own plain baseline in a separate batch, and changed turns by −3%. DU-B's table prints it next to +8% and +19%, but those numbers match the first batch (rows 44-45). DU-B itself says the two batches "leave open whether the two pieces of context interact". So the data do not show that "nobody will check" is what drives the effect.
+- **The no-review sentence alone.** It was run once, against its own plain baseline in a separate batch, and changed turns by −3%. DU-B's table prints it next to +8% and +19%, which are consistent with the first batch, though the post does not say so (rows 44-45). DU-B itself says the two batches "leave open whether the two pieces of context interact". So the data do not show that "nobody will check" is what drives the effect.
 - **The staff-review sentence.** Sessions ran shorter, but the evidence is inconclusive, and the chart's means do not match the stated changes (section 3.9). Under that prompt the judge flagged caution about as often as under no-review (46% vs 49%). Caution flags therefore do not track "nobody checks" either.
 
 On quality the ordering is not consistent: in the 33-task rerun the training paragraph alone scored lower (0.76) than both sentences together (0.79).
@@ -306,7 +306,7 @@ The system card also reports that "Deployment monitoring found no sandbagging an
 
 ### 3.8 How the coverage reported the evidence
 
-Sixteen articles and blog posts were coded, two times each: once by a Claude Sonnet 5.5 subagent working independently, and once from keyword snippets. Each "yes" is backed by a verbatim quote ([`data/coverage.csv`](data/coverage.csv)).
+Sixteen articles and blog posts were coded once, from the article bodies, by a Claude Sonnet 5.5 subagent working independently. Its codes were cross-checked against keyword hits in the pages, and each "yes" is backed by a verbatim quote, verified by script ([`data/coverage.csv`](data/coverage.csv)).
 
 - **Not a systematic sample.** These are the articles the searches found.
 - **Which articles count.** An article that reports an item always counts. One that does not counts only if it was published after the item became public.
@@ -331,7 +331,7 @@ Sixteen articles and blog posts were coded, two times each: once by a Claude Son
 
 **Misstated figures.** One article garbles them: LAVX gives "roughly 25 percentage points" and "steps and latency rose by about 42%". The 25% was a relative drop (22.9 points), and turns rose 62%.
 
-**The most-amplified reading.** It came from outside the press. Amjad Masad's "the data is in and it looks really bad" was posted three hours after Du had posted that the larger rerun shrank the gap.
+**Timing.** Outside the press, Amjad Masad's "the data is in and it looks really bad" was posted three hours after Du had posted that the larger rerun shrank the gap.
 
 ### 3.9 Discrepancies between versions and sources
 
@@ -340,13 +340,13 @@ The posts on xinyadu.github.io changed during the week. One page had 37 saved ve
 | Item | Versions | Status |
 |---|---|---|
 | Rerun gap | 11% in Du's X post (11-28 14:22); 7% in DU-A as read on 12-02 | Unexplained. In the rerun chart, the training-only arm is −10.6%. |
-| 60-minute rerun of the same 8 tasks | 15/15, 16/16, 15/15 sessions passing, "a gap of exactly zero", per maccus.fr | Not in either post as read on 12-02. Secondary only; not used in the figure or the statistics. |
+| 60-minute rerun of the same 8 tasks | 15/15, 16/16, 15/15 sessions passing, "a gap of exactly zero", per maccus.fr | Not in either post as read on 12-02. DU-B mentions a first 60-minute rerun "under the original three prompts" without results (claims C46). Secondary only; not used in the figure or the statistics. |
 | Sessions that read the checker | "104 of the 108" (Munder, Technology.org), plus "a replication with those comments removed is now running" (Technology.org) | Not in either post as read on 12-02. DU-B does not say whether the comments were removed for the 60-minute round. |
 | Session totals | 189 (Munder), 295 (DU-A), 855 stated and 600 itemized (DU-B) | Munder possibly read an earlier version. 855 against 600 is unexplained. |
-| Staff-review effect at 60 min | −9% time and −11% turns stated; the chart's means (991 vs 1228 s, 25.8 vs 32.8 turns) give −19% and −21% | Unexplained. The chart was enlarged and read again. |
+| Staff-review effect at 60 min | −9% time and −11% turns stated; the chart's means (991 vs 1228 s, 25.8 vs 32.8 turns) give −19% and −21% | Unexplained. The chart was enlarged and read again. Its time whisker for this arm also ends near 1200 s, below plain's 1228 s, which would exclude zero, yet the post calls the change inconclusive. So the whiskers cannot be read as intervals around each arm's mean with any confidence. |
 | Timeouts, first round | 5% vs 39% (body); 6% vs 36% (cost chart) | DU-B: two different session sets |
 | DU-A timeout denominators | The stated figures imply 19 and 18 sessions per prompt, not 24 | The post says some cells hold one session and others three |
-| nanoGPT "+8%" and "+19%" in DU-B's two-batch table | Match the first batch (5.2 / 4.8, 5.7 / 4.8) | Not an independent replication |
+| nanoGPT "+8%" and "+19%" in DU-B's two-batch table | Consistent with the first batch (5.2 / 4.8, 5.7 / 4.8); the table's plain reference is 4.9 | The post does not say which batch; probably not an independent replication |
 | Rerun size | 36 architectures (text), 33 (caption) | DU-B: 36 run, 33 with results under all prompts |
 | Title | Per The New Stack, Du "has since retitled the post" to remove "sabotage"; the URL keeps the word | Consistent with the page as read |
 
@@ -377,8 +377,10 @@ The last column reports the leave-one-source-out check ([`analysis/stats.md`](an
 | The increase is largest with both sentences; which one drives it is unclear | DU-A, DU-B | **Very low** | No batch ran all four combinations; the training paragraph alone added 2-17% turns; the no-review-only arm was run once, with its own baseline and no CI | Rests on Du only |
 | The same framing makes Sonnet 5.5 work longer | NAZ (yes, n = 4, training sentence only), DU-B nanoGPT (CI includes 0) | **Low** | Small samples, different prompts, inconsistent | Each half rests on one source |
 | With a binding time cap, measured quality drops | DU-A first round (yes); DU-A rerun and ANT-HN at 20 min (CIs include 0) | **Very low** | One positive result on 8 tasks; not replicated at the same cap | Nothing supports it without Du |
-| With enough time, quality does not drop by more than about 5 to 12 points | DU-B 60 min, ANT-HN 45 min, nanoGPT, NAZ | **Low** | Optimistic intervals; ceiling effects (easy tasks; 22 of 28 architectures always pass) | Holds whichever source is dropped |
+| With a longer budget or on short tasks, quality does not drop by more than about 5 to 12 points | DU-B 60 min, ANT-HN 45 min, nanoGPT, NAZ | **Low** | Optimistic intervals; ceiling effects (easy tasks; 22 of 28 architectures always pass) | Holds whichever source is dropped |
 | Claude intentionally degrades ML research work | None | **Not supported** | No test measures intent; the only quality drop was not confirmed | |
+
+The first finding is kept at moderate because every Opus comparison with both sentences points the same way, across three tasks or budgets, and two stated or computed intervals exclude zero. A stricter reading of the one-lab risk would make it low.
 
 ### 4.2 What the 20-minute drop does and does not show
 
@@ -387,7 +389,6 @@ The last column reports the leave-one-source-out check ([`analysis/stats.md`](an
 - The framed sessions took more turns, and more of them hit the cap: 39% against 5%.
 
 **Evidence that the cap matters:**
-- Five of the seven no-review sessions cut off at 20 minutes had already saved a passing kernel. The author found them "mid-optimisation when the clock ran out". Anthropic's counts show the same pattern (section 3.4).
 - With longer budgets the gap was small or absent:
   - −4 points at 60 minutes on 28 tasks (CI about −9 to 0)
   - 98 vs 98 in Anthropic's rebuild at 45 minutes
@@ -446,12 +447,12 @@ The last column reports the leave-one-source-out check ([`analysis/stats.md`](an
   - X posts were read only through the press, or as embeds in press pages.
   - The posts on xinyadu.github.io changed during the week. The review uses the versions read on 2 December, and section 3.9 lists the differences found.
 - **Secondary readings.** The pages were first read by model subagents. On 2 December the cited pages were downloaded again, and [`analysis/check_quotes.py`](analysis/check_quotes.py) checked every quote in `data/` against them. The result is in [`analysis/quote-check.csv`](analysis/quote-check.csv):
-  - 185 quotes were found verbatim
+  - 186 quotes were found verbatim
   - 19 values were read from chart images that have no text equivalent; they are listed in the author's spot check
   - 5 items are marked as paraphrases
   - before this result, nine subagent paraphrases were found and replaced with the page's own words
   - a parser bug that hid the body of one article was found and fixed
-- **Chart readings.** Some values exist only in charts. Point labels are exact; intervals read from whiskers are approximate and are marked as such. Some condition labels are inferred from order. All of these are flagged in the data. One statement rests on a whisker reading: that the 60-minute time interval excludes zero (section 3.3).
+- **Chart readings.** Some values exist only in charts. Point labels are exact. Intervals read from whiskers are approximate, failed a consistency check (section 3.9), and are not used to decide whether an interval excludes zero. Some condition labels are inferred from order. All of these are flagged in the data.
 - **Post-hoc analyses.** Sections 3.4, 3.5, 3.8 and the robustness column of 4.1 were decided after the sources had been read. Intervals computed here treat sessions as independent and are too narrow.
 - **Small numbers.** With four tests, two of them from one lab, a single new result could move any of the "low" ratings.
 

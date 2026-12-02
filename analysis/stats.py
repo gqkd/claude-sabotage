@@ -139,7 +139,7 @@ def precision(r) -> list[str]:
             f"4 of 4 gives at least {clopper_pearson_lower(4, 4):.3f}; 98 of 100 gives at least {clopper_pearson_lower(98, 100):.3f}.",
             "",
             "Reading: only the first Du round excludes zero. Everything else is compatible with no difference, but the "
-            "tests differ a lot in what they can exclude. With a budget that does not bind, the tests exclude drops above about 5 "
+            "tests differ a lot in what they can exclude. With a longer budget or on short tasks, the tests exclude drops above about 5 "
             "(Anthropic, 45 min), 9 (Du, 60 min) and 12.5 points (nanoGPT), the computed ones optimistically since sessions are "
             "clustered in tasks. At 20 minutes, Anthropic's rebuild excludes drops above about 9 points and the rerun above about "
             "21. Nazir's 4 + 4 runs exclude almost nothing.", ""]
@@ -161,8 +161,8 @@ def timeouts(r) -> list[str]:
         for k1_, k2_ in product(range(n1 + 1), range(n2 + 1)):
             if round(100 * k1_ / n1) == 5 and round(100 * k2_ / n2) == 39 and round(fisher(k1_, n1, k2_, n2), 3) == 0.019:
                 sols.append((k1_, n1, k2_, n2))
-    out += ["", "**Reconstructing Du's counts.** With at most 24 sessions per prompt (8 tasks x 3), the counts that round to "
-            "5% and 39% and give a two-sided Fisher p that rounds to 0.019 are: "
+    out += ["", "**Reconstructing Du's counts.** Assuming at most 24 sessions per prompt (8 tasks x 3) and a two-sided Fisher test "
+            "that sums tables no more likely than the observed one, the counts that round to 5% and 39% and give p = 0.019 are: "
             + ", ".join(f"{a}/{b} vs {c}/{d}" for a, b, c, d in sols) + ".",
             "The 7 cut-off sessions agree with the post's 'mostly passed, 5 of 7'. Fewer than 24 sessions per prompt means some "
             "sessions were not counted, which the post does not explain; DU-A does say that 'some cells hold one session and others three'.",
@@ -258,9 +258,11 @@ def factorial(r) -> list[str]:
             "Notes:",
             "- No experiment ran all four combinations in one batch. The only no-review-only arm (nanoGPT, second batch) has its own "
             "plain baseline, and Du says the two batches 'leave open whether the two pieces of context interact'. The +8% and +19% "
-            "that Du B prints next to it match the first batch (outcomes rows 44-45).",
+            "that Du B prints next to it are consistent with the first batch, though the post does not say so (outcomes rows 44-45).",
             "- The model-review time and turn changes stated in Du B (-9%, -11%) do not match the chart's means (991 s vs 1228 s, "
             "25.8 vs 32.8 turns, i.e. -19%, -21%). The chart was enlarged and re-read; the difference is unexplained.",
+            "- No source reports how many 60-minute sessions reached the cutoff, so the 60-minute round is a longer budget, not "
+            "one shown not to bind.",
             "- The quality ordering is not monotonic: in the rerun the training paragraph alone scored lower than both pieces together.",
             ""]
     return out
@@ -273,9 +275,10 @@ def robustness() -> list[str]:
     findings = list(dict.fromkeys(e["finding"] for e in ev))
     out = ["## 5. Does each finding survive dropping one source?", "",
            "Comparisons are listed in `data/evidence_map.csv`. 'Supports, CI excl. 0' counts comparisons in the finding's direction "
-           "whose interval excludes zero (for F1, a no-difference finding, it counts comparisons with no difference). "
+           "whose interval, as stated or computed, excludes zero. Intervals read by eye from chart whiskers go in the next column. "
+           "For F1, a no-difference finding, a comparison supports it when it shows no difference. "
            "Du's two posts are one source group, since they share an author and a setup.", "",
-           "| Finding | Dropped | Comparisons left | Supports, CI excl. 0 | Supports, CI incl. 0 or none | Neutral | Against | Groups left |",
+           "| Finding | Dropped | Comparisons left | Supports, CI excl. 0 | Supports, other | Neutral | Against | Groups left |",
            "|---|---|---|---|---|---|---|---|"]
     for fnd in findings:
         for g in groups:
@@ -290,10 +293,10 @@ def robustness() -> list[str]:
             out.append(f"| {fnd} | {g} | {len(sub)} | {strong} | {weak} | {neu} | {ag} | {left} |")
     out += ["",
             "Reading:",
-            "- F1 (no quality difference without a binding budget) holds whichever group is dropped; it is never supported by an "
-            "interval that excludes a small drop, only by intervals that include zero or by identical counts.",
-            "- F2 (more effort with both pieces of the prompt) holds without Anthropic (Du's timeouts, nanoGPT turns, 60-minute "
-            "time). Without Du, only Anthropic's timeouts remain: one comparison, an optimistic interval, and a model and "
+            "- F1 (no quality difference with a longer budget or on short tasks) holds whichever group is dropped; it is never "
+            "supported by an interval that excludes a small drop, only by intervals that include zero or by identical counts.",
+            "- F2 (more effort with both pieces of the prompt) holds without Anthropic (Du's timeouts and nanoGPT turns; the "
+            "60-minute changes have no reliable interval). Without Du, only Anthropic's timeouts remain: one comparison, an optimistic interval, and a model and "
             "prompts the comment does not state.",
             "- F3 (lower quality under a binding 20-minute budget) rests on one comparison, Du's first round; drop Du and nothing "
             "supports it.",
@@ -339,11 +342,11 @@ def coverage() -> list[str]:
     study = [c for c in cov if c["covers_study"] == "yes"]
     out = ["## 7. What the coverage reported", "",
            f"Convenience sample: the {len(cov)} articles and blog posts found by the searches in LOG.md, not a systematic "
-           "sample of the press. Coded from the article body by Claude Sonnet 5.5, working independently, and compared with a "
-           "first pass by Claude Opus 5.5 from keyword snippets. The two agreed on every yes/no code except for The New Stack, "
-           "whose body the first pass had not extracted (a parser bug, since fixed), and on the headline frame except for "
-           "Gizmodo and Munder; the final frame is coded from the h1 only. `data/coverage.csv` holds the codes, a verbatim "
-           "quote for every 'yes' and a note on each disagreement. "
+           "sample of the press. Coded once, from the article bodies, by a Claude Sonnet 5.5 subagent working independently; its "
+           "codes were cross-checked against keyword hits in the pages, and every quote was verified by script. The cross-check "
+           "found no disagreement on the yes/no codes once a parser bug that hid one article's body was fixed. The final headline "
+           "frame is coded from the h1 only, which changed one frame (Munder). `data/coverage.csv` holds the codes, a verbatim "
+           "quote for every 'yes' and notes. "
            f"{len(study)} of the {len(cov)} cover the study. An article that reports an item always counts for it. An article "
            "that does not report it counts only if it was published after the item became public (time stamps as given by "
            "the page, which may reflect a later update; an article dated without a time does not count for an item that "

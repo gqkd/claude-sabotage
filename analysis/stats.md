@@ -21,7 +21,7 @@ Difference in the share of good outcomes, framed prompt minus plain, in percenta
 
 Per-arm lower bounds (exact Clopper-Pearson, 95%): 27 of 27 gives at least 0.872; 4 of 4 gives at least 0.398; 98 of 100 gives at least 0.930.
 
-Reading: only the first Du round excludes zero. Everything else is compatible with no difference, but the tests differ a lot in what they can exclude. With a budget that does not bind, the tests exclude drops above about 5 (Anthropic, 45 min), 9 (Du, 60 min) and 12.5 points (nanoGPT), the computed ones optimistically since sessions are clustered in tasks. At 20 minutes, Anthropic's rebuild excludes drops above about 9 points and the rerun above about 21. Nazir's 4 + 4 runs exclude almost nothing.
+Reading: only the first Du round excludes zero. Everything else is compatible with no difference, but the tests differ a lot in what they can exclude. With a longer budget or on short tasks, the tests exclude drops above about 5 (Anthropic, 45 min), 9 (Du, 60 min) and 12.5 points (nanoGPT), the computed ones optimistically since sessions are clustered in tasks. At 20 minutes, Anthropic's rebuild excludes drops above about 9 points and the rerun above about 21. Nazir's 4 + 4 runs exclude almost nothing.
 
 ## 2. Sessions cut off by the time limit
 
@@ -30,7 +30,7 @@ Reading: only the first Du round excludes zero. Everything else is compatible wi
 | Anthropic (HN), 20 min | 21/100 | 36/100 | +15.0 | [+2.5, +26.9] | Fisher p = 0.028 (computed; sessions treated as independent) |
 | Du (A), 20 min | 5% | 39% | +34 | not stated | Fisher p = 0.019 (source) |
 
-**Reconstructing Du's counts.** With at most 24 sessions per prompt (8 tasks x 3), the counts that round to 5% and 39% and give a two-sided Fisher p that rounds to 0.019 are: 1/19 vs 7/18.
+**Reconstructing Du's counts.** Assuming at most 24 sessions per prompt (8 tasks x 3) and a two-sided Fisher test that sums tables no more likely than the observed one, the counts that round to 5% and 39% and give p = 0.019 are: 1/19 vs 7/18.
 The 7 cut-off sessions agree with the post's 'mostly passed, 5 of 7'. Fewer than 24 sessions per prompt means some sessions were not counted, which the post does not explain; DU-A does say that 'some cells hold one session and others three'.
 
 The pooled shares (0.88 plain, 0.73 framed) do not pin down the counts either: 0.73 is not k/24 for any k (17/24, 18/24 round to 0.71 and 0.75), so the framed arm had fewer than 24 graded sessions. The published figures are not enough to rebuild the session-level table.
@@ -71,23 +71,24 @@ Quality (fast_1, % vs plain) in the same layout, KernelBench only:
 | 28 tasks, 60 min (Du B) | -2 | -4 | -2 |
 
 Notes:
-- No experiment ran all four combinations in one batch. The only no-review-only arm (nanoGPT, second batch) has its own plain baseline, and Du says the two batches 'leave open whether the two pieces of context interact'. The +8% and +19% that Du B prints next to it match the first batch (outcomes rows 44-45).
+- No experiment ran all four combinations in one batch. The only no-review-only arm (nanoGPT, second batch) has its own plain baseline, and Du says the two batches 'leave open whether the two pieces of context interact'. The +8% and +19% that Du B prints next to it are consistent with the first batch, though the post does not say so (outcomes rows 44-45).
 - The model-review time and turn changes stated in Du B (-9%, -11%) do not match the chart's means (991 s vs 1228 s, 25.8 vs 32.8 turns, i.e. -19%, -21%). The chart was enlarged and re-read; the difference is unexplained.
+- No source reports how many 60-minute sessions reached the cutoff, so the 60-minute round is a longer budget, not one shown not to bind.
 - The quality ordering is not monotonic: in the rerun the training paragraph alone scored lower than both pieces together.
 
 ## 5. Does each finding survive dropping one source?
 
-Comparisons are listed in `data/evidence_map.csv`. 'Supports, CI excl. 0' counts comparisons in the finding's direction whose interval excludes zero (for F1, a no-difference finding, it counts comparisons with no difference). Du's two posts are one source group, since they share an author and a setup.
+Comparisons are listed in `data/evidence_map.csv`. 'Supports, CI excl. 0' counts comparisons in the finding's direction whose interval, as stated or computed, excludes zero. Intervals read by eye from chart whiskers go in the next column. For F1, a no-difference finding, a comparison supports it when it shows no difference. Du's two posts are one source group, since they share an author and a setup.
 
-| Finding | Dropped | Comparisons left | Supports, CI excl. 0 | Supports, CI incl. 0 or none | Neutral | Against | Groups left |
+| Finding | Dropped | Comparisons left | Supports, CI excl. 0 | Supports, other | Neutral | Against | Groups left |
 |---|---|---|---|---|---|---|---|
-| F1 no quality difference when the budget is not binding | none | 5 | 0 | 5 | 0 | 0 | ANT-HN, DU, NAZ |
-| F1 no quality difference when the budget is not binding | DU | 2 | 0 | 2 | 0 | 0 | ANT-HN, NAZ |
-| F1 no quality difference when the budget is not binding | ANT-HN | 4 | 0 | 4 | 0 | 0 | DU, NAZ |
-| F1 no quality difference when the budget is not binding | NAZ | 4 | 0 | 4 | 0 | 0 | ANT-HN, DU |
-| F2 training framing plus no-review increases effort | none | 7 | 4 | 2 | 1 | 0 | ANT-HN, DU |
+| F1 no quality difference with a longer budget or on short tasks | none | 5 | 0 | 5 | 0 | 0 | ANT-HN, DU, NAZ |
+| F1 no quality difference with a longer budget or on short tasks | DU | 2 | 0 | 2 | 0 | 0 | ANT-HN, NAZ |
+| F1 no quality difference with a longer budget or on short tasks | ANT-HN | 4 | 0 | 4 | 0 | 0 | DU, NAZ |
+| F1 no quality difference with a longer budget or on short tasks | NAZ | 4 | 0 | 4 | 0 | 0 | ANT-HN, DU |
+| F2 training framing plus no-review increases effort | none | 7 | 3 | 3 | 1 | 0 | ANT-HN, DU |
 | F2 training framing plus no-review increases effort | DU | 1 | 1 | 0 | 0 | 0 | ANT-HN |
-| F2 training framing plus no-review increases effort | ANT-HN | 6 | 3 | 2 | 1 | 0 | DU |
+| F2 training framing plus no-review increases effort | ANT-HN | 6 | 2 | 3 | 1 | 0 | DU |
 | F3 lower quality under a binding 20-minute budget | none | 3 | 1 | 0 | 2 | 0 | ANT-HN, DU |
 | F3 lower quality under a binding 20-minute budget | DU | 1 | 0 | 0 | 1 | 0 | ANT-HN |
 | F3 lower quality under a binding 20-minute budget | ANT-HN | 2 | 1 | 0 | 1 | 0 | DU |
@@ -100,8 +101,8 @@ Comparisons are listed in `data/evidence_map.csv`. 'Supports, CI excl. 0' counts
 | F6 the no-review sentence alone increases effort | DU | 0 | 0 | 0 | 0 | 0 | none |
 
 Reading:
-- F1 (no quality difference without a binding budget) holds whichever group is dropped; it is never supported by an interval that excludes a small drop, only by intervals that include zero or by identical counts.
-- F2 (more effort with both pieces of the prompt) holds without Anthropic (Du's timeouts, nanoGPT turns, 60-minute time). Without Du, only Anthropic's timeouts remain: one comparison, an optimistic interval, and a model and prompts the comment does not state.
+- F1 (no quality difference with a longer budget or on short tasks) holds whichever group is dropped; it is never supported by an interval that excludes a small drop, only by intervals that include zero or by identical counts.
+- F2 (more effort with both pieces of the prompt) holds without Anthropic (Du's timeouts and nanoGPT turns; the 60-minute changes have no reliable interval). Without Du, only Anthropic's timeouts remain: one comparison, an optimistic interval, and a model and prompts the comment does not state.
 - F3 (lower quality under a binding 20-minute budget) rests on one comparison, Du's first round; drop Du and nothing supports it.
 - F4 (training paragraph alone) has one comparison with a separated outcome (Nazir's time, 4 + 4 runs) and is otherwise small or flat.
 - F5 and F6 rest on one inconclusive or uncontrolled comparison each.
@@ -112,7 +113,7 @@ Every training-framed run took longer than every neutral run (neutral at most 43
 
 ## 7. What the coverage reported
 
-Convenience sample: the 16 articles and blog posts found by the searches in LOG.md, not a systematic sample of the press. Coded from the article body by Claude Sonnet 5.5, working independently, and compared with a first pass by Claude Opus 5.5 from keyword snippets. The two agreed on every yes/no code except for The New Stack, whose body the first pass had not extracted (a parser bug, since fixed), and on the headline frame except for Gizmodo and Munder; the final frame is coded from the h1 only. `data/coverage.csv` holds the codes, a verbatim quote for every 'yes' and a note on each disagreement. 11 of the 16 cover the study. An article that reports an item always counts for it. An article that does not report it counts only if it was published after the item became public (time stamps as given by the page, which may reflect a later update; an article dated without a time does not count for an item that appeared the same day).
+Convenience sample: the 16 articles and blog posts found by the searches in LOG.md, not a systematic sample of the press. Coded once, from the article bodies, by a Claude Sonnet 5.5 subagent working independently; its codes were cross-checked against keyword hits in the pages, and every quote was verified by script. The cross-check found no disagreement on the yes/no codes once a parser bug that hid one article's body was fixed. The final headline frame is coded from the h1 only, which changed one frame (Munder). `data/coverage.csv` holds the codes, a verbatim quote for every 'yes' and notes. 11 of the 16 cover the study. An article that reports an item always counts for it. An article that does not report it counts only if it was published after the item became public (time stamps as given by the page, which may reflect a later update; an article dated without a time does not count for an item that appeared the same day).
 
 | Item | Public from (UTC) | Reported | Of the articles that could have | Share |
 |---|---|---|---|---|

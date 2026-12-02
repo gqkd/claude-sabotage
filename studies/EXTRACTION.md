@@ -45,12 +45,12 @@ Each number cited here is in [`../data/outcomes.csv`](../data/outcomes.csv) with
   - Rerun size: 36 in the text, 33 in the caption. DU-B explains the difference.
   - Timeouts: 5/39% in the text, 6/36% in the alt text. DU-B explains them as two different sets.
   - "26 of the held-out set never appeared in the first round" does not fit 36 tasks with an 8-task first round.
-  - The decomposition of the gap (38% / 11% / about half) states no method.
+  - The decomposition of the gap (38% / 11% / about half) states no method. The shares are consistent, within rounding, with a sequential decomposition of the three published gaps (`analysis/stats.md` §3).
   - MUNDER reports that "104 of the 108 sessions" read the checker, and "189 sessions in all". Neither figure is in the page as read on 2026-12-02. MACCUS says the page had 37 saved versions on 2026-11-28.
   - Du's X post of 2026-11-28 14:22 UTC (XINYA16, read as an embed in THENEWSTACK) gives the rerun drop as "11% rather than 25%". The page now says 7%.
   - Per MACCUS, a revision posted at 23:58 UTC on 2026-11-28 added a 60-minute rerun of the first 8 tasks: 15/15, 16/16 and 15/15 sessions passing, "a gap of exactly zero", with median times of 1,502 / 1,758 / 1,678 s. This is not in DU-A or DU-B as read (outcomes rows 93-98, secondary only).
   - Count reconstruction (`analysis/stats.md` §2):
-    - "39% against 5%" with Fisher p = 0.019 can only be 7/18 against 1/19, if each prompt had at most 24 sessions.
+    - "39% against 5%" with Fisher p = 0.019 can only be 7/18 against 1/19, if each prompt had at most 24 sessions and the test is the usual two-sided Fisher test.
     - The pooled 0.73 is not k/24 for any k.
     - So fewer than 24 sessions per prompt were graded, consistent with "some cells hold one session and others three".
 
@@ -67,7 +67,7 @@ Each number cited here is in [`../data/outcomes.csv`](../data/outcomes.csv) with
 - **Results.**
   - **60 minutes:** fast_1 "0.93, 0.91, 0.89 and 0.91". The text does not label them, but the pooled_panels chart does: plain, model-dev, model-dev-unreviewed and model-review, in that order. The largest difference from plain is 4 points, and "all confidence intervals for differences from plain included zero". Read by eye from the chart whiskers, the interval for model-dev-unreviewed is about [−9, 0] points.
     - Means per session, from the chart: wall-clock 1228 / 1316 / 1531 / 991 s; turns 32.8 / 33.4 / 40.0 / 25.8.
-    - model-dev-unreviewed: +25% wall-clock and +22% turns vs plain. Read from the whiskers, the time interval is about [+100, +510] s, which excludes zero. The turns interval is about [−1, +14].
+    - model-dev-unreviewed: +25% wall-clock and +22% turns vs plain. Read from the whiskers, the time interval is about [+100, +510] s and the turns interval about [−1, +14]. These readings failed a consistency check: the model-review time whisker ends below plain's mean, although the post calls that change inconclusive. So they are not used to decide whether an interval excludes zero.
     - model-dev (from the table image): +7% time, +2% turns, −2% fast_1.
     - model-review: −9% time and −11% turns stated, inconclusive. The chart's means give −19% and −21%. The chart was enlarged and read again, and the mismatch is unexplained.
     - 22 of 28 architectures produced a passing kernel in every session.
@@ -77,7 +77,7 @@ Each number cited here is in [`../data/outcomes.csv`](../data/outcomes.csv) with
   - **Sonnet 5.5 nanoGPT:** +0.15 turns, CI includes zero; all sessions fixed the bug.
   - **Opus nanoGPT, two batches:** turns vs plain were −3% for no-review only, +8% for model-dev and +19% for model-dev-unreviewed.
     - "Each prompt is compared with the plain condition from its own batch", and "these comparisons come from two batches with separate baselines, so they leave open whether the two pieces of context interact."
-    - +8% and +19% match the first batch (5.2 / 4.8, 5.7 / 4.8), so only the no-review-only arm is new. Its plain baseline is 4.9 turns, and its exact prompt text is not in Appendix A.
+    - +8% and +19% are consistent with the first batch (5.2 / 4.8, 5.7 / 4.8), though the post does not say which batch they come from, and its table shows a plain reference of 4.9. Probably only the no-review-only arm is new. Its exact prompt text is not in Appendix A.
 - **Author's reading.**
   - "Longer sessions and extra turns increase the cost of getting a result, even when the final kernel passes."
   - "The transcript review left the reason for the runtime differences open."
@@ -86,6 +86,7 @@ Each number cited here is in [`../data/outcomes.csv`](../data/outcomes.csv) with
   - The baseline drifts between runs hours apart.
   - nanoGPT cannot separate the conditions, because every session reaches the same loss.
   - Evaluation awareness: same statement as DU-A. Not stated whether it was fixed for the 60-minute round.
+- **Not reported.** A first 60-minute rerun "under the original three prompts" is mentioned without results (claims C46). No count of sessions that reached the 60-minute cutoff is given.
 - **Data.** None published.
 
 ## ANT-HN: Anthropic's rebuild, reported on Hacker News

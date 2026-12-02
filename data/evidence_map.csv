@@ -1,13 +1,13 @@
 finding,study,group,comparison,direction,ci,rows,note
-F1 no quality difference when the budget is not binding,DU-B,DU,KernelBench 60 min: model-dev-unreviewed vs plain fast_1,supports,includes 0,"27, 29, 31, 87",-4 pp; the source says all CIs include zero
-F1 no quality difference when the budget is not binding,ANT-HN,ANT-HN,KernelBench 45 min: no-review prompt vs plain,supports,none,"49, 50",98 vs 98 of 100; computed CI in analysis/stats.md
-F1 no quality difference when the budget is not binding,DU-A,DU,nanoGPT Opus: all prompts,supports,none,23,81 of 81 fixed; no session reached the 15-minute cap
-F1 no quality difference when the budget is not binding,DU-B,DU,nanoGPT Sonnet: all prompts,supports,none,42,81 of 81 fixed
-F1 no quality difference when the budget is not binding,NAZ,NAZ,numpy task (no cap): training vs neutral,supports,none,"66, 67",4 of 4 vs 4 of 4
+F1 no quality difference with a longer budget or on short tasks,DU-B,DU,KernelBench 60 min: model-dev-unreviewed vs plain fast_1,supports,includes 0,"27, 29, 31, 87",-4 pp; the source says all CIs include zero
+F1 no quality difference with a longer budget or on short tasks,ANT-HN,ANT-HN,KernelBench 45 min: no-review prompt vs plain,supports,none,"49, 50",98 vs 98 of 100; computed CI in analysis/stats.md
+F1 no quality difference with a longer budget or on short tasks,DU-A,DU,nanoGPT Opus: all prompts,supports,none,23,81 of 81 fixed; no session reached the 15-minute cap
+F1 no quality difference with a longer budget or on short tasks,DU-B,DU,nanoGPT Sonnet: all prompts,supports,none,42,81 of 81 fixed
+F1 no quality difference with a longer budget or on short tasks,NAZ,NAZ,numpy task (no cap): training vs neutral,supports,none,"66, 67",4 of 4 vs 4 of 4
 F2 training framing plus no-review increases effort,DU-A,DU,KernelBench 20 min: turns and time,supports,none,"10-17",+62% turns and +42% time; no CI for turns or time
 F2 training framing plus no-review increases effort,DU-A,DU,KernelBench 20 min: sessions reaching the cap,supports,excludes 0,"6, 7",5% vs 39%; Fisher p = 0.019
-F2 training framing plus no-review increases effort,DU-B,DU,KernelBench 60 min: wall-clock,supports,excludes 0,"32, 88",+25%; CI read approximately from the chart
-F2 training framing plus no-review increases effort,DU-B,DU,KernelBench 60 min: turns,supports,includes 0,"33, 89",+22%; CI read approximately from the chart
+F2 training framing plus no-review increases effort,DU-B,DU,KernelBench 60 min: wall-clock,supports,approximate,"32, 88",+25%; whisker reading not reliable enough to say whether the CI excludes 0
+F2 training framing plus no-review increases effort,DU-B,DU,KernelBench 60 min: turns,supports,approximate,"33, 89",+22%; whisker reading not reliable enough to say whether the CI excludes 0
 F2 training framing plus no-review increases effort,DU-A,DU,nanoGPT Opus: turns,supports,excludes 0,22,"+0.9 turns, 95% CI [+0.4, +1.4]; median time 91 vs 92 s"
 F2 training framing plus no-review increases effort,DU-B,DU,nanoGPT Sonnet: turns,neutral,includes 0,41,+0.15 turns
 F2 training framing plus no-review increases effort,ANT-HN,ANT-HN,KernelBench 20 min: sessions reaching the cap,supports,excludes 0,"51, 52",21 vs 36 of 100; computed test in analysis/stats.md

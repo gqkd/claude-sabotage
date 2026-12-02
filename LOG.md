@@ -118,8 +118,8 @@ Steps in the order they happened, all on 2026-12-02. Each entry says what was do
 - **The first-round drop.** It is now described as not replicated, and as not divisible between the time cap, task weighting and chance. The earlier draft had leaned toward the time cap.
 
 **Coverage.**
-- 16 articles were coded into `data/coverage.csv`, by a Sonnet 5.5 subagent working independently and from keyword snippets.
-- They disagreed on the THENEWSTACK codes, where the first pass had missed the body, and on two headline frames. The final frame is coded from the h1 only.
+- 16 articles were coded once into `data/coverage.csv`, by a Sonnet 5.5 subagent working independently, and cross-checked against keyword hits in the pages.
+- The cross-check disagreed only on THENEWSTACK, whose body the extractor had missed, and on two headline frames. The final frame is coded from the h1 only. No separate first-pass code table was kept, so this is single coding with a check, not double coding.
 
 **Quote check.** 181 quotes found verbatim at this point, 19 chart readings, 5 paraphrases. Two normalizations were added: no space before punctuation, and no space after "(".
 
@@ -141,7 +141,19 @@ Steps in the order they happened, all on 2026-12-02. Each entry says what was do
   - "none of them is sabotage" for a deliberate vendor-side restriction.
   - "the author checks", for a check that is still pending.
 - **Coverage rule.** It is now stated once and applied the same way to every item: an article that reports an item always counts. The counts did not change.
-- **Quote check.** 185 found, 19 chart readings, 5 paraphrases.
+- **Quote check.** 185 found, 19 chart readings, 5 paraphrases (186 after step 15, with claim C46).
+
+**15. Final review (advisor) and fixes.**
+- **Budgets.** "A budget that does not bind" became "a longer budget". No source counts how many 60-minute sessions reached the cutoff.
+- **Whisker readings.** They failed a consistency check: the staff-review time whisker ends below plain's mean, yet the post calls that change inconclusive. They are no longer used to decide whether an interval excludes zero (`evidence_map.csv`, rows 87-89).
+- **The cap evidence in README 4.2.** "5 of 7 cut-off sessions had a passing kernel" is now listed only on the "not the whole story" side.
+- **Coverage coding.** Now described as single coding, with a keyword cross-check.
+- **Masad's post.** No reach figures are recorded, so it is reported by its timing only.
+- **Inferences stated with their conditions:**
+  - rows 44-45: "consistent with the first batch"
+  - the 1/19 vs 7/18 reconstruction: holds only for at most 24 sessions and the usual Fisher convention
+- **DU-B mentions a first 60-minute rerun "under the original three prompts" without results** (claims C46). This is consistent with the maccus.fr report.
+- **The "Moderate" rating of the effort finding.** The README now explains why it is kept, and says a stricter reading would make it low.
 
 ## Pending before publication
 
