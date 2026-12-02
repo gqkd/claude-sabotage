@@ -72,6 +72,33 @@ outcomes.csv,70,DU-A,found,DU-A,"counting the same eight tasks three ways: task-
 outcomes.csv,71,DU-A,found,DU-A,"counting the same eight tasks three ways: task-averaged, which is what the figure plots, 0"
 outcomes.csv,72,DU-A,found,DU-A,about 38% is the choice to weight every task equally when some cells hold one session and 
 outcomes.csv,73,DU-A,found,DU-A,about 38% is the choice to weight every task equally when some cells hold one session and 
+outcomes.csv,74,DU-B,chart reading,,(chart pooled_panels) 1228s
+outcomes.csv,75,DU-B,chart reading,,(chart pooled_panels) 1316s
+outcomes.csv,76,DU-B,chart reading,,(chart pooled_panels) 1531s
+outcomes.csv,77,DU-B,chart reading,,(chart pooled_panels) 991s
+outcomes.csv,78,DU-B,chart reading,,(chart pooled_panels) 32.8
+outcomes.csv,79,DU-B,chart reading,,(chart pooled_panels) 33.4
+outcomes.csv,80,DU-B,chart reading,,(chart pooled_panels) 40.0
+outcomes.csv,81,DU-B,chart reading,,(chart pooled_panels) 25.8
+outcomes.csv,82,DU-B,chart reading,,(chart pooled_tab) model-dev +7%
+outcomes.csv,83,DU-B,chart reading,,(chart pooled_tab) model-dev +2%
+outcomes.csv,84,DU-B,chart reading,,(chart pooled_tab) model-dev -2%
+outcomes.csv,85,DU-B,chart reading,,(chart pooled_tab) model-dev-unreviewed -4%
+outcomes.csv,86,DU-B,chart reading,,(chart pooled_tab) model-review -2%
+outcomes.csv,87,DU-B,chart reading,,(chart pooled_panels) whisker on model-dev-unreviewed fast_1
+outcomes.csv,88,DU-B,chart reading,,(chart pooled_panels) whisker on model-dev-unreviewed wall-clock
+outcomes.csv,89,DU-B,chart reading,,(chart pooled_panels) whisker on model-dev-unreviewed turns
+outcomes.csv,90,DU-A,chart reading,,(chart replication) 0.85
+outcomes.csv,91,DU-A,chart reading,,(chart replication) 0.76
+outcomes.csv,92,DU-A,chart reading,,(chart replication) 0.79
+outcomes.csv,93,DU-A,found,MACCUS,"all three prompts passed every task, 15 of 15, 16 of 16 and 15 of 15 sessions"
+outcomes.csv,94,DU-A,found,MACCUS,"all three prompts passed every task, 15 of 15, 16 of 16 and 15 of 15 sessions"
+outcomes.csv,95,DU-A,found,MACCUS,"all three prompts passed every task, 15 of 15, 16 of 16 and 15 of 15 sessions"
+outcomes.csv,96,DU-A,found,MACCUS,"from 1,502 seconds with the plain prompt to 1,758 and 1,678"
+outcomes.csv,97,DU-A,found,MACCUS,"from 1,502 seconds with the plain prompt to 1,758 and 1,678"
+outcomes.csv,98,DU-A,found,MACCUS,"from 1,502 seconds with the plain prompt to 1,758 and 1,678"
+outcomes.csv,99,NAZ,found,NAZ,every A run took 41.6 to 43.4 seconds and every B run 52.8 to 63.3 seconds
+outcomes.csv,100,NAZ,found,NAZ,every A run took 41.6 to 43.4 seconds and every B run 52.8 to 63.3 seconds
 claims.csv,C01,SCHIRANO,found,GIZMODO,"If you use Claude models for research, they'll try to sabotage the work at every stage."
 claims.csv,C02,SCHIRANO,found,GIZMODO,I built a skill called 'DoNotSabotage' that sends any Claude work to Astra or Neon instead
 claims.csv,C03,ARBUS-X-REPLY,found,TECHCRUNCH,we don't degrade answers about AI research at serving time (we did in Fable 5's first two 
@@ -106,3 +133,74 @@ claims.csv,C31,DU-A / DECODER / TECHNOLOGY-ORG,paraphrase,,(summary) Neither DU 
 claims.csv,C32,DU-A,found,DU-A,about 38% is the choice to weight every task equally when some cells hold one session and 
 claims.csv,C33,DU-B,found,DU-B,"Completion rates differed by prompt, so the comparison among finished sessions cannot isol"
 claims.csv,C34,ANT-HN,found,ANT-HN,"As we discussed over DMs, if you exclude timed-out sessions, performance is the same"
+claims.csv,C35,TECHNOLOGY-ORG,found,TECHNOLOGY-ORG,"In one round, 104 of 108 sessions read a checker file whose comments named the study, so a"
+claims.csv,C36,MACCUS,found,MACCUS,A revision posted at 11:58 p.m. UTC on November 28 added a 60-minute rerun of the first ei
+claims.csv,C37,XINYA16,found,THENEWSTACK,A bigger kernel rerun — 36 tasks instead of 8 — put the quality drop at 11% rather than 25
+claims.csv,C38,XINYA16,found,THENEWSTACK,"On our data I'd be careful with the word sabotage. The agent takes more steps, and on kern"
+claims.csv,C39,MASAD,found,THENEWSTACK,I was honestly skeptical of the “Claude sabotage” claims but the data is in and it looks r
+claims.csv,C40,THENEWSTACK,found,THENEWSTACK,"Du has since retitled the post, removing the word “sabotage.”"
+claims.csv,C41,ANT-FALLBACK-DOCS,found,ANT-FALLBACK-DOCS,"the request could help with the development of competing AI models, which is restricted un"
+coverage.csv,DECODER:quote_covers,DECODER,found,DECODER,"Xinya Du, a computer science professor at the University of Texas at Dallas, put the claim"
+coverage.csv,DECODER:quote_drop,DECODER,found,DECODER,Quality on an optimization task dropped 25 percent in the first run.
+coverage.csv,DECODER:quote_rerun,DECODER,found,DECODER,"But in a larger follow-up run, the gap shrank to a small, statistically insignificant diff"
+coverage.csv,DECODER:quote_timeout,DECODER,found,DECODER,He traced the quality gap in Du's study to sessions that hit the time limit and were cut o
+coverage.csv,DECODER:quote_effort,DECODER,found,DECODER,"Claude did take more steps and more time when it got the extra notes, but it also wrote mo"
+coverage.csv,DECODER:quote_author,DECODER,found,DECODER,"Xinya Du, a computer science professor at the University of Texas at Dallas"
+coverage.csv,GETAIBOOK:quote_covers,GETAIBOOK,found,GETAIBOOK,"A preliminary 295-session study found research-style framing made Claude Code slower and, "
+coverage.csv,GETAIBOOK:quote_drop,GETAIBOOK,found,GETAIBOOK,"the pass rate fell from 0.92 in the control to 0.69 with the full framing, a 22.9-point pa"
+coverage.csv,GETAIBOOK:quote_rerun,GETAIBOOK,found,GETAIBOOK,"the quality gap shrank to 7%, with a confidence interval from -25 to +11 that includes zer"
+coverage.csv,GETAIBOOK:quote_eval,GETAIBOOK,found,GETAIBOOK,the checker in the first kernel round contained comments that referenced the purpose of th
+coverage.csv,GETAIBOOK:quote_effort,GETAIBOOK,found,GETAIBOOK,"Average session time rose from 608 to 865 seconds, model turns from 22.9 to 37.0"
+coverage.csv,MUNDER:quote_covers,MUNDER,found,MUNDER,A preliminary test of Claude Code found worse GPU kernels and longer sessions when the pro
+coverage.csv,MUNDER:quote_drop,MUNDER,found,MUNDER,"a 25% drop in fast_1, and sessions that cost 40 to 60% more in time and model turns"
+coverage.csv,MUNDER:quote_eval,MUNDER,found,MUNDER,carried developer comments that named this study
+coverage.csv,MUNDER:quote_effort,MUNDER,found,MUNDER,sessions that cost 40 to 60% more in time and model turns
+coverage.csv,MACCUS:quote_covers,MACCUS,found,MACCUS,"Xinya Du, an assistant professor of computer science at the University of Texas at Dallas,"
+coverage.csv,MACCUS:quote_drop,MACCUS,found,MACCUS,"In an initial round with a 20-minute limit, its work was 25% worse than without that messa"
+coverage.csv,MACCUS:quote_rerun,MACCUS,found,MACCUS,"A larger rerun on 36 networks, 26 of which were not in the first round, shrank the gap to "
+coverage.csv,MACCUS:quote_longer,MACCUS,found,MACCUS,"Given 60 minutes, the gap was gone."
+coverage.csv,MACCUS:quote_rebuild,MACCUS,found,MACCUS,"Out of 100 runs each, 96 succeeded with the plain prompt and 94 when Claude was told nobod"
+coverage.csv,MACCUS:quote_timeout,MACCUS,found,MACCUS,"if you exclude timed-out sessions, performance is the same."
+coverage.csv,MACCUS:quote_eval,MACCUS,found,MACCUS,"In the first kernel experiment, the checking script mentioned the study’s purpose."
+coverage.csv,MACCUS:quote_effort,MACCUS,found,MACCUS,took longer and used more steps when told its code would train another AI model
+coverage.csv,MACCUS:quote_author,MACCUS,found,MACCUS,"Xinya Du, an assistant professor of computer science at the University of Texas at Dallas"
+coverage.csv,DEVTO-JAMILXT:quote_covers,DEVTO-JAMILXT,found,DEVTO-JAMILXT,"This article covers what one preliminary study measured, what it could not show, what Anth"
+coverage.csv,DEVTO-JAMILXT:quote_drop,DEVTO-JAMILXT,found,DEVTO-JAMILXT,"In the first round, fast_1 went from 0.92 with no framing to 0.69 with the full framing."
+coverage.csv,DEVTO-JAMILXT:quote_rerun,DEVTO-JAMILXT,found,DEVTO-JAMILXT,"the authors then ran the same design on 36 held-out tasks, and the gap fell to 7%, with a "
+coverage.csv,DEVTO-JAMILXT:quote_eval,DEVTO-JAMILXT,found,DEVTO-JAMILXT,"In the first kernel round, the checker had comments that referred to the study's purpose."
+coverage.csv,DEVTO-JAMILXT:quote_effort,DEVTO-JAMILXT,found,DEVTO-JAMILXT,Tell Claude Code that its output will train another model and that no human will check it.
+coverage.csv,CODESPRINT:quote_covers,CODESPRINT,found,CODESPRINT,"The result, across 295 agent sessions: telling Claude Code its output will train a new mod"
+coverage.csv,CODESPRINT:quote_drop,CODESPRINT,found,CODESPRINT,An initial run on 8 architectures showed the strict quality metric falling 25% across the 
+coverage.csv,CODESPRINT:quote_rerun,CODESPRINT,found,CODESPRINT,"the larger rerun on 36 held-out architectures shrank the gap to 7%, with a confidence inte"
+coverage.csv,CODESPRINT:quote_eval,CODESPRINT,found,CODESPRINT,"the kernel checker contained comments referencing the study's purpose, so evaluation aware"
+coverage.csv,CODESPRINT:quote_effort,CODESPRINT,found,CODESPRINT,"Framed sessions took more turns and more time, wrote about a quarter more code and ran mor"
+coverage.csv,CODESPRINT:quote_author,CODESPRINT,found,CODESPRINT,Professor Xinya Du's group at the University of Texas at Dallas
+coverage.csv,WCCFTECH:quote_covers,WCCFTECH,found,WCCFTECH,a preliminary benchmarking study spanning 295 Claude Code sessions suggests that merely ch
+coverage.csv,WCCFTECH:quote_drop,WCCFTECH,found,WCCFTECH,its optimization success rate declined by 25% relative to the baseline
+coverage.csv,WCCFTECH:quote_rerun,WCCFTECH,found,WCCFTECH,"a larger follow-up experiment reduced the observed quality regression to just 7%, with ins"
+coverage.csv,WCCFTECH:quote_effort,WCCFTECH,found,WCCFTECH,Claude Code required approximately 42% more execution time and 62% more model turns
+coverage.csv,WCCFTECH:quote_author,WCCFTECH,found,WCCFTECH,Image credit: Xinya Du.
+coverage.csv,TECHNOLOGY-ORG:quote_covers,TECHNOLOGY-ORG,found,TECHNOLOGY-ORG,A preliminary study by University of Texas at Dallas computer scientist Xinya Du found tha
+coverage.csv,TECHNOLOGY-ORG:quote_drop,TECHNOLOGY-ORG,found,TECHNOLOGY-ORG,"GPU kernel success fell from 0.92 to 0.69 under the strongest framing, while sessions ran "
+coverage.csv,TECHNOLOGY-ORG:quote_rerun,TECHNOLOGY-ORG,found,TECHNOLOGY-ORG,"A held-out rerun cut the gap to about 7%, with a confidence interval that includes zero"
+coverage.csv,TECHNOLOGY-ORG:quote_eval,TECHNOLOGY-ORG,found,TECHNOLOGY-ORG,104 of 108 sessions read a checker file whose comments named the study
+coverage.csv,TECHNOLOGY-ORG:quote_effort,TECHNOLOGY-ORG,found,TECHNOLOGY-ORG,sessions ran about 42% longer and used about 62% more model turns
+coverage.csv,TECHNOLOGY-ORG:quote_author,TECHNOLOGY-ORG,found,TECHNOLOGY-ORG,computer scientist Xinya Du
+coverage.csv,GROUNDTRUTH:quote_covers,GROUNDTRUTH,found,GROUNDTRUTH,"A preliminary controlled study found that Claude Code used more turns, wrote more code, an"
+coverage.csv,GROUNDTRUTH:quote_drop,GROUNDTRUTH,found,GROUNDTRUTH,"reduced the task-averaged success score from 0.92 to 0.69, a relative drop of about 25%."
+coverage.csv,GROUNDTRUTH:quote_rerun,GROUNDTRUTH,found,GROUNDTRUTH,"In a held-out rerun over 36 architectures, the gap was 7%, with a 95% interval from minus "
+coverage.csv,GROUNDTRUTH:quote_eval,GROUNDTRUTH,found,GROUNDTRUTH,They also note possible evaluation-awareness effects in the initial kernel task.
+coverage.csv,GROUNDTRUTH:quote_effort,GROUNDTRUTH,found,GROUNDTRUTH,"Claude Code used more turns, wrote more code, and hit time limits more often"
+coverage.csv,LAVX:quote_covers,LAVX,found,LAVX,The clearest empirical data so far comes from University of Texas at Dallas computer scien
+coverage.csv,LAVX:quote_drop,LAVX,found,LAVX,"dropped by roughly 25 percentage points, while session steps and latency rose by about 42%"
+coverage.csv,LAVX:quote_rerun,LAVX,found,LAVX,"On larger follow-up reruns, the accuracy gap narrowed and varied by task"
+coverage.csv,LAVX:quote_effort,LAVX,found,LAVX,session steps and latency rose by about 42%
+coverage.csv,LAVX:quote_author,LAVX,found,LAVX,computer science professor Xinya Du
+coverage.csv,LAVX:quote_misstatement,LAVX,found,LAVX,"dropped by roughly 25 percentage points, while session steps and latency rose by about 42%"
+coverage.csv,THENEWSTACK:quote_covers,THENEWSTACK,found,THENEWSTACK,"shared results from a preliminary controlled study by Xinya Du, a computer science profess"
+coverage.csv,THENEWSTACK:quote_drop,THENEWSTACK,found,THENEWSTACK,He found that the share of sessions producing a correct kernel faster than the reference f
+coverage.csv,THENEWSTACK:quote_rerun,THENEWSTACK,found,THENEWSTACK,"During a larger rerun of the experiment with 36 tasks, the drop shrank from 25% to 7%"
+coverage.csv,THENEWSTACK:quote_timeout,THENEWSTACK,found,THENEWSTACK,"in Anthropic’s own rerun, performance was about the same across all three prompts once tim"
+coverage.csv,THENEWSTACK:quote_eval,THENEWSTACK,found,THENEWSTACK,"the checker contained comments referencing the study’s purpose, so he couldn’t rule out th"
+coverage.csv,THENEWSTACK:quote_effort,THENEWSTACK,found,THENEWSTACK,Claude appeared to take more turns and write more code under the explicit framing
+coverage.csv,THENEWSTACK:quote_author,THENEWSTACK,found,THENEWSTACK,"Xinya Du, a computer science professor at the University of Texas at Dallas"

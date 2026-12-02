@@ -2,7 +2,7 @@
 
 Fixed on 2026-12-02. Evidence cut-off: 2026-12-02, 19:00 CET.
 
-**Timing note.** This protocol was written **after** all the sources had been read. Its rules were written with knowledge of what the sources contained: the evidence tiers, the forum-comment and audit-tool cases, and the rule on pages that reproduce another study's numbers. It is therefore not a pre-registration. It records the rules that were applied, so that a reader can check them. Only the risk-of-bias scoring, the synthesis and the quote check came after it. [`LOG.md`](LOG.md) lists the steps in order.
+**Timing note.** This protocol was written **after** all the sources had been read. Its rules were written with knowledge of what the sources contained: the evidence tiers, the forum-comment and audit-tool cases, and the rule on pages that reproduce another study's numbers. It is therefore not a pre-registration. It records the rules that were applied, so that a reader can check them. Only the risk-of-bias scoring, the synthesis and the quote check came after it, plus the post-hoc analyses listed in section 8. [`LOG.md`](LOG.md) lists the steps in order.
 
 ## 1. Review questions
 
@@ -92,3 +92,20 @@ Ten-item checklist adapted to agent evaluations. Each item is scored `yes`, `par
   - every number and claim carries a verbatim quote and a link to its primary source
   - the derived numbers are recomputed by a script
   - the repository author checks a random sample of `data/claims.csv` and `data/outcomes.csv` against the sources before publication (status in `LOG.md`)
+
+## 8. Amendments
+
+All amendments below were made on 2026-12-02, after the first draft of the review, at the repository author's request ("aggiungi tutte le analisi", "add all the analyses"). They are post hoc: each was chosen with knowledge of the data.
+
+| # | Amendment | Why | Where |
+|---|---|---|---|
+| 1 | **Precision of null results.** 95% intervals on the difference in percentage points for every quality comparison, and the largest drop each interval allows. Newcombe intervals for counts, Clopper-Pearson for single proportions. | "CI includes zero" says nothing about how large a drop is excluded. | `analysis/stats.py` §1 |
+| 2 | **Count reconstruction.** Search for the session counts compatible with the published shares and p-values. | No study published per-session data. | §2 |
+| 3 | **Check of the author's gap breakdown.** Recompute the stated 38% / 11% / half shares from the three published gaps. | The method was not stated. | §3 |
+| 4 | **Breakdown by prompt sentence.** Tabulate effort and quality by which sentences the prompt contained. | The framed arm combines two sentences. | §4 |
+| 5 | **Leave-one-source-out check.** Each finding is mapped to its comparisons in `data/evidence_map.csv`. Each source group is dropped in turn, with Du's two posts counted as one group. | Most of the evidence comes from one lab. | §5 |
+| 6 | **Coverage content analysis.** A new question, where tier D is the object of study, not evidence about the model. Articles are coded for what they report, with a verbatim quote for every "yes". An article counts only for items public before it was published. Two coders were used: a Sonnet 5.5 subagent working independently, and a first pass from keyword snippets. The final headline frame is coded from the h1 only. | To see how the evidence reached readers. | `data/coverage.csv`, §7 |
+| 7 | **Chart readings.** Values printed only in chart images are extracted with the prefix "(chart" in the quote. They are counted separately by the quote check and added to the author's spot check. Intervals read from whiskers are marked approximate. | Several labels and means exist only in charts. | `data/outcomes.csv` rows 74-92 |
+| 8 | **Secondary-only numbers.** Numbers found only in coverage of a page version that is no longer online are recorded with `read_status = via-secondary`, with the citing page in `location`. They are not used in the figure or the statistics. | maccus.fr reports a DU-A revision that is no longer online. | rows 93-98 |
+
+Intervals computed for amendments 1 and 2 treat sessions as independent. Sessions are clustered in tasks, so these intervals are narrower than they should be, and the review reports them as optimistic.

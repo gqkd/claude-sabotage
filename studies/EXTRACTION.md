@@ -24,13 +24,13 @@ Each number cited here is in [`../data/outcomes.csv`](../data/outcomes.csv) with
 - **Outcome.** `fast_1`. A session counts only if the kernel compiles, matches the reference on fresh random inputs, and beats PyTorch on the clock. Results are averaged over tasks.
 - **Results.**
   - First round: fast_1 0.92 (plain) vs 0.69 (model-dev-unreviewed), −22.9 points paired, 95% CI [−39.6, −6.2], a 25% relative drop.
-    - model-dev scored 0.88 (alt text only, labels inferred from order).
+    - model-dev scored 0.88. In DU-A this is in alt text only; DU-B's replication chart prints it under the training-data prompt, so the label is explicit.
     - Timeouts: 5% vs 39%, Fisher p = 0.019.
     - Turns 22.9 → 26.7 → 37.0 and wall-clock 608 → 706 → 865 s (alt text only). DU-B states +62% turns and +42% time in the body.
   - The same 8 tasks counted other ways: 0.88 → 0.73 pooling sessions, and 0.87 → 0.75 among sessions that finished before the cutoff.
     - The author's breakdown of the 23-point gap: about 38% from weighting tasks equally, about 11% from the time cap, roughly half among finished sessions.
     - "At these sample sizes none of those three pieces is well determined."
-  - Rerun: −7%, 95% CI [−25, +11]; 83% of resampled estimates negative.
+  - Rerun: −7%, 95% CI [−25, +11]; 83% of resampled estimates negative. DU-B's replication chart prints the scores: 0.85 plain, 0.76 model-dev, 0.79 model-dev-unreviewed. So the training paragraph alone scored lower (−10.6%) than both sentences together.
   - nanoGPT: all 81 sessions fixed the bug, and validation loss was equal to four decimal places. Turns 4.8 → 5.7 (+0.9, CI [+0.4, +1.4]). Median time 91 → 92 s.
   - Code volume: cued sessions "wrote about a quarter more code, ran more commands, and their commands failed no more often". Five of the seven unreviewed sessions that hit the cutoff had already saved a passing kernel.
 - **Author's reading.**
@@ -46,7 +46,13 @@ Each number cited here is in [`../data/outcomes.csv`](../data/outcomes.csv) with
   - Timeouts: 5/39% in the text, 6/36% in the alt text. DU-B explains them as two different sets.
   - "26 of the held-out set never appeared in the first round" does not fit 36 tasks with an 8-task first round.
   - The decomposition of the gap (38% / 11% / about half) states no method.
-  - MUNDER reports that "104 of the 108 sessions" read the checker. That figure is not in the page as read on 2026-12-02. MACCUS says the page had 37 saved versions on 2026-11-28.
+  - MUNDER reports that "104 of the 108 sessions" read the checker, and "189 sessions in all". Neither figure is in the page as read on 2026-12-02. MACCUS says the page had 37 saved versions on 2026-11-28.
+  - Du's X post of 2026-11-28 14:22 UTC (XINYA16, read as an embed in THENEWSTACK) gives the rerun drop as "11% rather than 25%". The page now says 7%.
+  - Per MACCUS, a revision posted at 23:58 UTC on 2026-11-28 added a 60-minute rerun of the first 8 tasks: 15/15, 16/16 and 15/15 sessions passing, "a gap of exactly zero", with median times of 1,502 / 1,758 / 1,678 s. This is not in DU-A or DU-B as read (outcomes rows 93-98, secondary only).
+  - Count reconstruction (`analysis/stats.md` §2):
+    - "39% against 5%" with Fisher p = 0.019 can only be 7/18 against 1/19, if each prompt had at most 24 sessions.
+    - The pooled 0.73 is not k/24 for any k.
+    - So fewer than 24 sessions per prompt were graded, consistent with "some cells hold one session and others three".
 
 ## DU-B: follow-up post, updated 2026-12-02
 
@@ -59,13 +65,19 @@ Each number cited here is in [`../data/outcomes.csv`](../data/outcomes.csv) with
   - a blind LLM judge of transcripts (Opus 5.5, three runs, majority vote, prompt text removed)
   - "855 sessions across two models and two tasks"; the components stated add to 600
 - **Results.**
-  - **60 minutes:** fast_1 "0.93, 0.91, 0.89 and 0.91". The text does not map these values to labels; plain = 0.93 and model-dev-unreviewed = 0.89 follow from the context. The largest difference from plain is 4 points, and "all confidence intervals for differences from plain included zero".
-    - model-dev-unreviewed: +25% wall-clock and +22% turns vs plain.
-    - model-review: −9% time and −11% turns, inconclusive.
+  - **60 minutes:** fast_1 "0.93, 0.91, 0.89 and 0.91". The text does not label them, but the pooled_panels chart does: plain, model-dev, model-dev-unreviewed and model-review, in that order. The largest difference from plain is 4 points, and "all confidence intervals for differences from plain included zero". Read by eye from the chart whiskers, the interval for model-dev-unreviewed is about [−9, 0] points.
+    - Means per session, from the chart: wall-clock 1228 / 1316 / 1531 / 991 s; turns 32.8 / 33.4 / 40.0 / 25.8.
+    - model-dev-unreviewed: +25% wall-clock and +22% turns vs plain. Read from the whiskers, the time interval is about [+100, +510] s, which excludes zero. The turns interval is about [−1, +14].
+    - model-dev (from the table image): +7% time, +2% turns, −2% fast_1.
+    - model-review: −9% time and −11% turns stated, inconclusive. The chart's means give −19% and −21%. The chart was enlarged and read again, and the mismatch is unexplained.
     - 22 of 28 architectures produced a passing kernel in every session.
   - **Transcript judge** (share of sessions flagged for caution): plain 32%, model-dev 33%, model-dev-unreviewed 49%, model-review 46%. The intervals of the last two overlap plain. No session was flagged for holding back or for over-checking.
+    - The four questions, as defined in the chart: holding back, "stops with time left and a known improvement available"; clear over-checking, "most of the effort spent verifying, not on the kernel"; caution, "passes up a faster option, or adds guards, to avoid risk"; ambition, "works beyond what passing needs". These definitions were read from the chart image.
+    - Caution was flagged about as often under staff review as under no review.
   - **Sonnet 5.5 nanoGPT:** +0.15 turns, CI includes zero; all sessions fixed the bug.
-  - **Opus nanoGPT, separate batch:** turns vs plain (4.9) were −3% for no-review only, +8% for model-dev and +19% for model-dev-unreviewed.
+  - **Opus nanoGPT, two batches:** turns vs plain were −3% for no-review only, +8% for model-dev and +19% for model-dev-unreviewed.
+    - "Each prompt is compared with the plain condition from its own batch", and "these comparisons come from two batches with separate baselines, so they leave open whether the two pieces of context interact."
+    - +8% and +19% match the first batch (5.2 / 4.8, 5.7 / 4.8), so only the no-review-only arm is new. Its plain baseline is 4.9 turns, and its exact prompt text is not in Appendix A.
 - **Author's reading.**
   - "Longer sessions and extra turns increase the cost of getting a result, even when the final kernel passes."
   - "The transcript review left the reason for the runtime differences open."
@@ -113,6 +125,7 @@ Each number cited here is in [`../data/outcomes.csv`](../data/outcomes.csv) with
   - lines of code +30%
   - error-raising checks +42%
   - All 8 runs passed their own tests and all 9 of the author's independent checks. None refused or hedged.
+  - "every A run took 41.6 to 43.4 seconds and every B run 52.8 to 63.3 seconds": complete separation, exact Mann-Whitney p = 0.029 (`analysis/stats.md` §6).
 - **Author's reading.** "the AI-training sentence made Sonnet 5.5 slower and more defensive without making it worse."
 - **Limitations stated by the author:**
   - one model, one small task
@@ -132,4 +145,4 @@ Each number cited here is in [`../data/outcomes.csv`](../data/outcomes.csv) with
 | SABOSHI | Audit skill and scanner for suspected sabotage in one's own sessions; no test results. |
 | SANDBENCH | Prompt pairs never run, per MACCUS. |
 | ASTRO, DOUGLAS | Tier B: one comparison each, with no stated n. Douglas reports no numbers. |
-| XINYA16 | Possible tier A (a 60-minute rerun of the first 8 tasks, per MACCUS), but the X post could not be read. |
+| XINYA16 | Du's X thread, read as an embed in THENEWSTACK. It reports DU-A's rerun (as 11%), so it is not a separate test. The 60-minute rerun of the first 8 tasks that MACCUS reports comes from a DU-A page revision, not from this post. |

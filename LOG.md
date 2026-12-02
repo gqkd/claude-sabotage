@@ -80,11 +80,57 @@ Steps in the order they happened, all on 2026-12-02. Each entry says what was do
   - "104" does not occur in DU-A or DU-B, so MUNDER's "104 of the 108" refers to an earlier version of DU-A
   - DU-B lists the 60-minute scores "(0.93, 0.91, 0.89 and 0.91)" with no labels
 
+**13. Post-hoc analyses and second check** (requested by the repository author: "aggiungi tutte le analisi e ricontrolla", "add all the analyses and check again").
+
+**Charts read:**
+- DU-B's chart images were downloaded and read: the 60-minute means and labels, the relative-change table, the rerun scores, and the judge's definitions. They are recorded as outcomes rows 74-92, with the quote prefix "(chart".
+- Two readings were checked again on an enlarged crop:
+  - the staff-review means (991 s, 25.8 turns)
+  - the rerun scores (0.85 / 0.76 / 0.79)
+- The 60-minute labels, rows 27-30, and the 0.88 of row 3 are now explicit.
+
+**New pages and a parser bug:**
+- Pages read for the first time:
+  - WCCFTECH, TECHNOLOGY-ORG, THENEWSTACK, SAVVYMONK, BREUNIG
+  - GROUNDTRUTH and LAVX (newly catalogued)
+  - CODESPRINT again
+  - ANT-FALLBACK-DOCS
+- The text extractor dropped everything after a malformed `<svg>` on THENEWSTACK, so `svg` is no longer skipped. The fix exposed embedded X posts:
+  - Du's thread (XINYA16), which gives the rerun drop as 11%, not 7%
+  - Amjad Masad's post (MASAD)
+
+  XINYA16 is not a separate test. It moves from tier A-candidate to D.
+
+**Secondary-only figures recorded, and kept out of the figure and the statistics:**
+- maccus.fr reports a DU-A revision of 2026-11-28 23:58 UTC: a 60-minute rerun of the first 8 tasks, with 15/15, 16/16 and 15/15 sessions passing (rows 93-98, claims C36). Neither post as read contains it.
+- Technology.org repeats "104 of 108" and says a replication without the checker comments "is now running" (C35).
+
+**New analyses** (`analysis/stats.py`, `analysis/stats.md`; amendments in `PROTOCOL.md`):
+- interval for every null result
+- count reconstruction: the DU-A timeouts can only be 1/19 vs 7/18
+- check of Du's 38% / 11% / half breakdown: consistent with a sequential decomposition
+- breakdown by prompt sentence
+- leave-one-source-out check (`data/evidence_map.csv`)
+
+**Corrections that came from the analyses:**
+- **Planned wording dropped.** A planned conclusion that "nobody checks" drives the extra effort was not adopted. The only no-review-only arm is one separate batch at −3%, and DU-B says the batches "leave open whether the two pieces of context interact".
+- **Not a replication.** DU-B's "+8%" and "+19%" match the first nanoGPT batch, so they are not an independent replication (rows 44-45).
+- **The first-round drop.** It is now described as not replicated, and as not divisible between the time cap, task weighting and chance. The earlier draft had leaned toward the time cap.
+
+**Coverage.**
+- 16 articles were coded into `data/coverage.csv`, by a Sonnet 5.5 subagent working independently and from keyword snippets.
+- They disagreed on the THENEWSTACK codes, where the first pass had missed the body, and on two headline frames. The final frame is coded from the h1 only.
+
+**Quote check.** 181 quotes found verbatim, 19 chart readings, 5 paraphrases. Two normalizations were added: no space before punctuation, and no space after "(".
+
+**Spot check.** The 19 chart readings were appended to `data/spot-check.csv`. They were added on purpose, not sampled at random.
+
 ## Pending before publication
 
-- [ ] **Author spot check.** The repository author checks the 20 rows in [`data/spot-check.csv`](data/spot-check.csv) against the sources and fills in `author_verdict`.
-- [ ] **X posts.** Read them from a logged-in browser and compare with the press quotes: ARBUS-X-REPLY, ARBUS-X-LONG, ARBUS-X-CUTOFF, DOUGLAS, ASTRO, KOZLOSKI, XINYA16 (possible 60-minute rerun of the first 8 tasks).
+- [ ] **Author spot check.** The repository author checks the rows in [`data/spot-check.csv`](data/spot-check.csv) against the sources and fills in `author_verdict`: 20 random rows, plus the 19 chart readings (open the chart images in DU-B).
+- [ ] **X posts.** Read them from a logged-in browser and compare with the press quotes: ARBUS-X-REPLY, ARBUS-X-LONG, ARBUS-X-CUTOFF, DOUGLAS, ASTRO, KOZLOSKI, and the full XINYA16 thread (does any post mention the 60-minute rerun of the first 8 tasks, or explain 11% vs 7%?).
 - [ ] **Reddit thread** (REDDIT): check that it exists and what it contains.
-- [ ] **Unread pages:** the Anthropic refusal and fallback docs, the Fable 5 system card section on the June safeguards, Business Insider, WCCFTECH, TECHNOLOGY-ORG, SAVVYMONK, BREUNIG.
+- [ ] **Unread pages:** the Fable 5 system card section on the June safeguards, Business Insider (BI-JUNE).
+- [ ] **Ask the study's author** (optional): the 11% vs 7% rerun figure, the 60-minute rerun of the first 8 tasks, the staff-review means (−19% from the chart vs −9% stated), and the 855 vs 600 session total.
 - [ ] **New versions.** Check DU-A and DU-B again before publishing; both changed during the week.
 - [ ] **Licence and declaration.** Confirm the MIT licence for text and data, and add a funding and affiliation statement in README section 7.

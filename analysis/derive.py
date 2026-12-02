@@ -79,7 +79,7 @@ def figure_rows(r: dict[int, dict]) -> tuple[list[dict], list[dict]]:
              x=rel(v(r, 50), v(r, 49)), lo=None, hi=None, note="rows 49-50, no CI"),
         dict(label="Du (B) · KernelBench, 28 tasks · 60 min · Opus 5.5",
              x=rel(v(r, 29), v(r, 27)), lo=None, hi=None,
-             note="rows 27, 29; labels order-inferred; CI includes 0"),
+             note="rows 27, 29; labels from the chart; CI includes 0"),
         dict(label="Du (A) · nanoGPT bug fix · Opus 5.5",
              x=0.0, lo=None, hi=None, note="row 23: 81 of 81 fixed"),
         dict(label="Du (B) · nanoGPT bug fix · Sonnet 5.5",

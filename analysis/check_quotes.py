@@ -11,6 +11,12 @@ The text of an HTML page includes image alt text, title attributes and
 figure captions, because several numbers appear only there. Matching ignores
 case, whitespace, typographic quotes and dash variants; a quote containing
 "..." is checked fragment by fragment. Writes analysis/quote-check.csv.
+
+Quotes that start with "(chart" are values read from a chart image with no
+text equivalent; they are reported as "chart reading" and must be checked by
+eye (they are listed in data/spot-check.csv). For outcomes rows whose location
+reads "via <ID>", the page <ID> is also searched. Quotes in data/coverage.csv
+are checked against the page of the article they were coded from.
 """
 
 from __future__ import annotations
@@ -30,7 +36,9 @@ STUDY_PAGES = {"DU-A": ["DU-A", "DU-B"], "DU-B": ["DU-B", "DU-A"], "NAZ": ["NAZ"
 
 
 class Text(HTMLParser):
-    SKIP = {"script", "style", "noscript", "svg"}
+    # Not "svg": some pages close an inline <svg> with a second <svg>, which
+    # would leave the rest of the page skipped. Icons carry no text anyway.
+    SKIP = {"script", "style", "noscript"}
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -59,6 +67,8 @@ def norm(s: str) -> str:
                  "–": "-", "—": "-", " ": " ", " ": " ", "​": ""}.items():
         s = s.replace(a, b)
     s = re.sub(r"\s+", " ", s)
+    s = re.sub(r" ([,.;:!?)])", r"\1", s)          # "Du , a" from tag boundaries
+    s = re.sub(r"\( ", "(", s)
     return s.strip().lower()
 
 
@@ -89,6 +99,8 @@ def check(quote: str, candidates: list[str], pages: dict[str, str]) -> tuple[str
         return "no quote", ""
     if quote.startswith("(paraphrase") or quote.startswith("(summary"):
         return "paraphrase", ""
+    if quote.startswith("(chart"):
+        return "chart reading", ""
     avail = [c for c in candidates if c in pages]
     if not avail:
         return "page not fetched", ""
@@ -106,7 +118,8 @@ def main() -> None:
     out = []
     with (ROOT / "data" / "outcomes.csv").open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            st, where = check(r["quote"], STUDY_PAGES.get(r["study"], [r["study"]]), pages)
+            cands = STUDY_PAGES.get(r["study"], [r["study"]]) + re.findall(r"via ([A-Z][A-Z0-9-]+)", r["location"])
+            st, where = check(r["quote"], cands, pages)
             out.append(["outcomes.csv", r["row"], r["study"], st, where, r["quote"][:90]])
     with (ROOT / "data" / "claims.csv").open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -114,6 +127,14 @@ def main() -> None:
             cands += [s for c in list(cands) for s in STUDY_PAGES.get(c, [])]
             st, where = check(r["quote"], cands, pages)
             out.append(["claims.csv", r["id"], r["source"], st, where, r["quote"][:90]])
+    cov = ROOT / "data" / "coverage.csv"
+    if cov.exists():
+        with cov.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                for col in [c for c in r if c.startswith("quote_")]:
+                    if r[col].strip():
+                        st, where = check(r[col], [r["id"]], pages)
+                        out.append(["coverage.csv", f"{r['id']}:{col}", r["id"], st, where, r[col][:90]])
     dest = ROOT / "analysis" / "quote-check.csv"
     with dest.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
