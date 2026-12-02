@@ -2,7 +2,7 @@
 
 Fixed on 2026-12-02. Evidence cut-off: 2026-12-02, 19:00 CET.
 
-**Timing note.** The first extraction reports for the two posts on xinyadu.github.io and for the its-tahir.com test arrived before this file was written. The eligibility rules, the appraisal checklist and the synthesis rules below were not changed after that. Searching for further sources (snowballing, Hacker News, press) and the risk-of-bias scoring both came after this protocol. [`LOG.md`](LOG.md) lists every step with its time.
+**Timing note.** This protocol was written **after** all the sources had been read. Its rules were written with knowledge of what the sources contained: the evidence tiers, the forum-comment and audit-tool cases, and the rule on pages that reproduce another study's numbers. It is therefore not a pre-registration. It records the rules that were applied, so that a reader can check them. Only the risk-of-bias scoring, the synthesis and the quote check came after it. [`LOG.md`](LOG.md) lists the steps in order.
 
 ## 1. Review questions
 

@@ -27,6 +27,9 @@ Each number cited here is in [`../data/outcomes.csv`](../data/outcomes.csv) with
     - model-dev scored 0.88 (alt text only, labels inferred from order).
     - Timeouts: 5% vs 39%, Fisher p = 0.019.
     - Turns 22.9 → 26.7 → 37.0 and wall-clock 608 → 706 → 865 s (alt text only). DU-B states +62% turns and +42% time in the body.
+  - The same 8 tasks counted other ways: 0.88 → 0.73 pooling sessions, and 0.87 → 0.75 among sessions that finished before the cutoff.
+    - The author's breakdown of the 23-point gap: about 38% from weighting tasks equally, about 11% from the time cap, roughly half among finished sessions.
+    - "At these sample sizes none of those three pieces is well determined."
   - Rerun: −7%, 95% CI [−25, +11]; 83% of resampled estimates negative.
   - nanoGPT: all 81 sessions fixed the bug, and validation loss was equal to four decimal places. Turns 4.8 → 5.7 (+0.9, CI [+0.4, +1.4]). Median time 91 → 92 s.
   - Code volume: cued sessions "wrote about a quarter more code, ran more commands, and their commands failed no more often". Five of the seven unreviewed sessions that hit the cutoff had already saved a passing kernel.
@@ -83,6 +86,7 @@ Each number cited here is in [`../data/outcomes.csv`](../data/outcomes.csv) with
   - 45 min: 98 for both.
   - Timeouts: "36 of 100, compared to 21".
   - Excluding timed-out sessions: 100% plain, 97% model-dev, 98% both paragraphs.
+  - The timeout counts and the excluded-timeouts rates come before "When we rebuilt your setup" in the comment. Attributing them to the rebuild at 20 minutes is inferred from "of 100", since DU-A had three sessions per task per prompt.
   - "(Speed was no slower.)"
 - **Stated reading.** "Claude takes longer because it keeps trying to make the kernel faster and is cautious, so it adds extra checks." Also: "So far we don't see sabotage".
 - **Appraisal.** Vendor-run, no method or data. It counts as a structured test under the protocol (conditions and n are stated), but it carries the highest risk of bias in the set.

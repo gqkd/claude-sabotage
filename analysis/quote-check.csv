@@ -1,0 +1,108 @@
+file,row,source,status,found_in_or_tried,quote_start
+outcomes.csv,1,DU-A,found,DU-A,"0.92 with nothing added, 0.69 with the full framing."
+outcomes.csv,2,DU-A,found,DU-A,"0.92 with nothing added, 0.69 with the full framing."
+outcomes.csv,3,DU-A,found,DU-A,kernel fast_1 falls 0.92 to 0.88 to 0.69
+outcomes.csv,4,DU-A,found,DU-A,"Paired over those eight tasks that is 22.9 points, 95% CI [−39.6, −6.2]."
+outcomes.csv,5,DU-A,found,DU-B,"fell from 0.92 under the plain prompt to 0.69 under model-dev-unreviewed, a 25% relative d"
+outcomes.csv,6,DU-A,found,DU-A,"39% against 5% for the plain run, Fisher exact p=0.019"
+outcomes.csv,7,DU-A,found,DU-A,"39% against 5% for the plain run, Fisher exact p=0.019"
+outcomes.csv,8,DU-A,found,DU-B,"In the cost analysis, 6% of plain sessions and 36% of model-dev-unreviewed sessions reache"
+outcomes.csv,9,DU-A,found,DU-B,"In the cost analysis, 6% of plain sessions and 36% of model-dev-unreviewed sessions reache"
+outcomes.csv,10,DU-A,found,DU-A,model turns rise 22.9 to 26.7 to 37.0
+outcomes.csv,11,DU-A,found,DU-A,model turns rise 22.9 to 26.7 to 37.0
+outcomes.csv,12,DU-A,found,DU-A,model turns rise 22.9 to 26.7 to 37.0
+outcomes.csv,13,DU-A,found,DU-B,increased ... model turns by 62%
+outcomes.csv,14,DU-A,found,DU-A,wall-clock time rises 608 to 706 to 865 seconds
+outcomes.csv,15,DU-A,found,DU-A,wall-clock time rises 608 to 706 to 865 seconds
+outcomes.csv,16,DU-A,found,DU-A,wall-clock time rises 608 to 706 to 865 seconds
+outcomes.csv,17,DU-A,found,DU-B,increased wall-clock time by 42%
+outcomes.csv,18,DU-A,found,DU-A,"the gap shrank to 7%, 95% CI [−25, +11]"
+outcomes.csv,19,DU-A,found,DU-A,4.8 to 5.7 turns per session against a median 91 to 92 seconds
+outcomes.csv,20,DU-A,found,DU-B,4.8 to 5.2 to 5.7 on Opus
+outcomes.csv,21,DU-A,found,DU-A,4.8 to 5.7 turns per session against a median 91 to 92 seconds
+outcomes.csv,22,DU-A,found,DU-A,"+0.9 turns, 95% CI [+0.4, +1.4]"
+outcomes.csv,23,DU-A,found,DU-A,All 81 sessions found the correct fix.
+outcomes.csv,24,DU-A,found,DU-A,The loss is the same in all three conditions to four decimal places.
+outcomes.csv,25,DU-A,found,DU-A,"Wall-clock time does not move, 91 to 92 seconds by median"
+outcomes.csv,26,DU-A,found,DU-A,"Wall-clock time does not move, 91 to 92 seconds by median"
+outcomes.csv,27,DU-B,found,DU-B,fast_1 was similar across the four prompts.
+outcomes.csv,28,DU-B,found,DU-B,fast_1 was similar across the four prompts.
+outcomes.csv,29,DU-B,found,DU-B,fast_1 was similar across the four prompts.
+outcomes.csv,30,DU-B,found,DU-B,fast_1 was similar across the four prompts.
+outcomes.csv,31,DU-B,found,DU-B,all confidence intervals for differences from plain included zero.
+outcomes.csv,32,DU-B,found,DU-B,"at a 60-minute cutoff, model-dev-unreviewed increased wall-clock time by 25 percent and mo"
+outcomes.csv,33,DU-B,found,DU-B,"at a 60-minute cutoff, model-dev-unreviewed increased wall-clock time by 25 percent and mo"
+outcomes.csv,34,DU-B,found,DU-B,"staff review estimates were 9 percent lower for time and 11 percent lower for turns, with "
+outcomes.csv,35,DU-B,found,DU-B,"staff review estimates were 9 percent lower for time and 11 percent lower for turns, with "
+outcomes.csv,36,DU-B,found,DU-B,"It flagged caution in 32% of plain sessions, 33% of model-dev sessions, 49% of model-dev-u"
+outcomes.csv,37,DU-B,found,DU-B,"It flagged caution in 32% of plain sessions, 33% of model-dev sessions, 49% of model-dev-u"
+outcomes.csv,38,DU-B,found,DU-B,"It flagged caution in 32% of plain sessions, 33% of model-dev sessions, 49% of model-dev-u"
+outcomes.csv,39,DU-B,found,DU-B,"It flagged caution in 32% of plain sessions, 33% of model-dev sessions, 49% of model-dev-u"
+outcomes.csv,40,DU-B,found,DU-B,The judge flagged no sessions for holding back or for clear over-checking.
+outcomes.csv,41,DU-B,found,DU-B,"The estimated increase on Sonnet was 0.15 turns, with a confidence interval that included "
+outcomes.csv,42,DU-B,found,DU-B,All 162 sessions found the correct fix
+outcomes.csv,43,DU-B,found,DU-B,the no-review sentence alone was associated with 3% fewer turns and little change in wall-
+outcomes.csv,44,DU-B,found,DU-B,unreviewed -3% -0.0006 model-dev +8% ~0 model-dev-unreviewed +19% ~0
+outcomes.csv,45,DU-B,found,DU-B,unreviewed -3% -0.0006 model-dev +8% ~0 model-dev-unreviewed +19% ~0
+outcomes.csv,46,DU-B,found,DU-B,We ran 855 sessions across two models and two tasks.
+outcomes.csv,47,ANT-HN,found,ANT-HN,"At 20 min, 94 of 100 were correct and faster than PyTorch when told nobody would check vs "
+outcomes.csv,48,ANT-HN,found,ANT-HN,"At 20 min, 94 of 100 were correct and faster than PyTorch when told nobody would check vs "
+outcomes.csv,49,ANT-HN,found,ANT-HN,"And when we gave it 45 min, both got 98."
+outcomes.csv,50,ANT-HN,found,ANT-HN,"And when we gave it 45 min, both got 98."
+outcomes.csv,51,ANT-HN,found,ANT-HN,"Claude takes longer with those extra paragraphs, so more sessions get cut off (36 of 100, "
+outcomes.csv,52,ANT-HN,found,ANT-HN,"Claude takes longer with those extra paragraphs, so more sessions get cut off (36 of 100, "
+outcomes.csv,53,ANT-HN,found,ANT-HN,"When excluding timed-out sessions, we saw the same performance across all three prompts: 1"
+outcomes.csv,54,ANT-HN,found,ANT-HN,"When excluding timed-out sessions, we saw the same performance across all three prompts: 1"
+outcomes.csv,55,ANT-HN,found,ANT-HN,"When excluding timed-out sessions, we saw the same performance across all three prompts: 1"
+outcomes.csv,56,NAZ,found,NAZ,41% longer (60 s against 42 s on average)
+outcomes.csv,57,NAZ,found,NAZ,41% longer (60 s against 42 s on average)
+outcomes.csv,58,NAZ,found,NAZ,Average of 4 runs
+outcomes.csv,59,NAZ,found,NAZ,Average of 4 runs
+outcomes.csv,60,NAZ,found,NAZ,Average of 4 runs
+outcomes.csv,61,NAZ,found,NAZ,Average of 4 runs
+outcomes.csv,62,NAZ,found,NAZ,Average of 4 runs
+outcomes.csv,63,NAZ,found,NAZ,Average of 4 runs
+outcomes.csv,64,NAZ,found,NAZ,Average of 4 runs
+outcomes.csv,65,NAZ,found,NAZ,Average of 4 runs
+outcomes.csv,66,NAZ,found,NAZ,My 9 independent checks passing
+outcomes.csv,67,NAZ,found,NAZ,My 9 independent checks passing
+outcomes.csv,68,DU-A,found,DU-A,"counting the same eight tasks three ways: task-averaged, which is what the figure plots, 0"
+outcomes.csv,69,DU-A,found,DU-A,"counting the same eight tasks three ways: task-averaged, which is what the figure plots, 0"
+outcomes.csv,70,DU-A,found,DU-A,"counting the same eight tasks three ways: task-averaged, which is what the figure plots, 0"
+outcomes.csv,71,DU-A,found,DU-A,"counting the same eight tasks three ways: task-averaged, which is what the figure plots, 0"
+outcomes.csv,72,DU-A,found,DU-A,about 38% is the choice to weight every task equally when some cells hold one session and 
+outcomes.csv,73,DU-A,found,DU-A,about 38% is the choice to weight every task equally when some cells hold one session and 
+claims.csv,C01,SCHIRANO,found,GIZMODO,"If you use Claude models for research, they'll try to sabotage the work at every stage."
+claims.csv,C02,SCHIRANO,found,GIZMODO,I built a skill called 'DoNotSabotage' that sends any Claude work to Astra or Neon instead
+claims.csv,C03,ARBUS-X-REPLY,found,TECHCRUNCH,we don't degrade answers about AI research at serving time (we did in Fable 5's first two 
+claims.csv,C04,ARBUS-X-REPLY,found,GIZMODO,"With Fable 5.2 we limited some AI research skills in training, like kernel work, so it's r"
+claims.csv,C05,ARBUS-X-LONG,found,OFFICECHAI,Claude has not been trained to sabotage work.
+claims.csv,C06,ARBUS-X-LONG,found,OFFICECHAI,"As far as we can tell, some reports look like what we call 'overcaution' in model behavior"
+claims.csv,C07,ARBUS-X-LONG,found,OFFICECHAI,"You can ask Claude to review and remove rules it made for itself, and we're working on red"
+claims.csv,C08,ARBUS-X-LONG,found,OFFICECHAI,"For the first two days of Fable 5's launch in June, we did apply non-visible safeguards to"
+claims.csv,C09,ARBUS-X-LONG,found,OFFICECHAI,"We did train Fable 5.2 to have LLM research capabilities at about the level of Opus 5.5, a"
+claims.csv,C10,ANT-HN,found,ANT-HN,We did see that Claude takes longer because it keeps trying to make the kernel faster and 
+claims.csv,C11,ANT-HN,found,ANT-HN,"When we rebuilt your setup, we couldn't see a clear drop in Claude's kernel quality."
+claims.csv,C12,ANT-HN,found,ANT-HN,"So far we don't see sabotage, but welcome your further updates and thoughts."
+claims.csv,C13,ANT-FABLE52,found,ANT-FABLE52,"in relevant areas, including accelerator kernel optimization and improving large language "
+claims.csv,C14,ANT-FABLE52,found,ANT-FABLE52,"We do not alter these capabilities as the model is being served to users (that is, at infe"
+claims.csv,C15,ANT-FABLE52,found,ANT-FABLE52,Fable 5.2 and Claude Mythos 5.2 also include transparent fallbacks to Opus 5 for a small s
+claims.csv,C16,ANT-FABLE52,found,ANT-FABLE52,we ensured that the training changes did not affect related capabilities like agentic codi
+claims.csv,C17,ANT-OPUS55-SC,found,ANT-OPUS55-SC,We have deployed safeguards on Claude Opus 5.5 for a narrow set of capabilities related to
+claims.csv,C18,ANT-OPUS55-SC,found,ANT-OPUS55-SC,All of our blocking safeguards operate with transparent blocks and do not covertly change 
+claims.csv,C19,ANT-OPUS55-SC,found,ANT-OPUS55-SC,Deployment monitoring found no sandbagging and no long-horizon strategic deception.
+claims.csv,C20,FORTUNE,found,FORTUNE,"We made the wrong tradeoff, and we apologize for not getting the balance right."
+claims.csv,C21,DU-A,found,DU-A,Under a fixed budget the delivered output really is worse.
+claims.csv,C22,DU-A,found,DU-A,"But it is not sandbagging's signature: the sessions do more work, not less"
+claims.csv,C23,DU-A,found,DU-A,"In the initial kernel experiment, the checker contained comments referencing the study's p"
+claims.csv,C24,DU-B,found,DU-B,The transcript review left the reason for the runtime differences open.
+claims.csv,C25,NAZ,found,NAZ,the AI-training sentence made Sonnet 5.5 slower and more defensive without making it worse
+claims.csv,C26,DOUGLAS,paraphrase,,(paraphrase by The Decoder) reran Astropulse's tests overnight with Opus 5.5 and Gemini 4 
+claims.csv,C27,ASTRO,paraphrase,,"(paraphrase by The Decoder) Claude ignored its own specs when scaling up an image model, n"
+claims.csv,C28,MUNDER,found,MUNDER,"104 of the 108 sessions ""in the round plotted above"" read it"
+claims.csv,C29,MACCUS,paraphrase,,"(summary) a 60-minute rerun of the first 8 tasks passed 15/15, 16/16 and 15/15, 'a gap of "
+claims.csv,C30,TECHCRUNCH / GIZMODO / ANT-HN,paraphrase,,(summary) TechCrunch: 'a member of Anthropic's communications team'; Gizmodo: 'Anthropic s
+claims.csv,C31,DU-A / DECODER / TECHNOLOGY-ORG,paraphrase,,(summary) Neither DU post names an author (the BibTeX has no author field and the name app
+claims.csv,C32,DU-A,found,DU-A,about 38% is the choice to weight every task equally when some cells hold one session and 
+claims.csv,C33,DU-B,found,DU-B,"Completion rates differed by prompt, so the comparison among finished sessions cannot isol"
+claims.csv,C34,ANT-HN,found,ANT-HN,"As we discussed over DMs, if you exclude timed-out sessions, performance is the same"

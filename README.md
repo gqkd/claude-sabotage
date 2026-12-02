@@ -12,7 +12,7 @@ Starting on 24 November 2026, posts on X, Reddit and Hacker News claimed that Cl
 
 **Background.** Users reported that Claude "will try to sabotage the work at every stage" on AI research. Anthropic replied that Claude is not trained to sabotage work, and it confirmed two documented limits: non-visible safeguards on LLM research during the first days of Fable 5 in June 2026, since reversed, and a training-time cap on AI R&D capabilities in Fable 5.2.
 
-**Methods.** Rapid review with a fixed protocol and five evidence tiers. A study is a *structured test* if it holds the task fixed, changes only the framing, and states its conditions and the number of runs. Each number was extracted with a verbatim quote and its location on the page, then rated on a ten-item risk-of-bias checklist. The tests were summarized in a narrative synthesis, without pooling.
+**Methods.** Rapid review with five evidence tiers and a written protocol. The protocol was drafted after the sources had been read, and its timing note says so. A study is a *structured test* if it holds the task fixed, changes only the framing, and states its conditions and the number of runs. Each number was extracted with a verbatim quote and its location on the page, then rated on a ten-item risk-of-bias checklist. The tests were summarized in a narrative synthesis, without pooling.
 
 **Results.**
 - 50 sources were catalogued. Four are structured tests:
@@ -20,14 +20,16 @@ Starting on 24 November 2026, posts on X, Reddit and Hacker News claimed that Cl
   - Anthropic's rebuild of that setup, reported in a Hacker News comment, with 100 sessions per prompt
   - one small A/B test on Sonnet 5.5, with 4 runs per arm
 - **Effort.** When the prompt said the code would become training data for an LLM and that no human would review it, Claude Code did more work in every Opus 5.5 test: 19-62% more turns. On the kernel task it also took 25-42% more wall-clock time, and more sessions were cut off by the time limit.
-- **Quality.** One test found a quality drop. The first 8-task round with a 20-minute cap fell 25% (relative), 95% CI −43% to −7%. That drop shrank to −7% (CI −25% to +11%) on 33 new tasks. With 45 or 60 minutes, and in every other test, quality was the same within a few points.
+- **Quality.** One measurement found a quality drop. In the first 8-task round with a 20-minute cap, the pass rate fell from 0.92 to 0.69 (−22.9 points, 95% CI −39.6 to −6.2). On 33 mostly new tasks the gap shrank to −7% (CI −25% to +11%). With 45 or 60 minutes, and in every other test, quality was the same within a few points.
 - No published test measured Fable 5.2, the model with documented limits on AI R&D.
 
 **Conclusions.**
 - No structured test supports sabotage.
 - With moderate certainty, the framing makes Claude Code on Opus 5.5 work longer.
 - With low certainty, quality does not change when the time budget is large enough.
-- The one quality drop is explained by sessions cut off by the time limit, and it did not replicate.
+- The one quality drop did not replicate. Whether the time limit caused it is disputed:
+  - Anthropic says the gap disappears when timed-out sessions are excluded.
+  - The study's own numbers still show a gap among the sessions that finished in time (0.87 vs 0.75). Its author attributes about 11% of the gap to the cap and calls none of the pieces "well determined".
 - The evidence is thin: few tests, mostly from one lab, no published session data, and no test on the models whose capabilities Anthropic says it limited.
 
 <details>
@@ -41,6 +43,7 @@ Starting on 24 November 2026, posts on X, Reddit and Hacker News claimed that Cl
 - Quando il prompt dice che il codice diventerà dati di addestramento e che nessuno lo controllerà, Claude Code su Opus 5.5 lavora di più in tutti i test: dal 19 al 62% di turni in più.
 - Sul compito dei kernel impiega anche dal 25 al 42% di tempo in più.
 - La qualità cala solo nel primo round da 8 compiti con limite di 20 minuti (−25%). Il calo non regge su 33 compiti nuovi (−7%, compatibile con zero) e sparisce con 45 o 60 minuti.
+- Se quel calo dipenda dal limite di tempo è controverso. Per Anthropic sì. Nello studio originale, però, il divario resta anche tra le sessioni finite in tempo (0,87 contro 0,75).
 - Nessun test misura un sabotaggio intenzionale, e nessun test ha provato Fable 5.2, l'unico modello con limiti dichiarati sulla ricerca AI.
 - L'analisi è stata condotta con Claude Code su Opus 5.5, cioè con uno dei modelli in esame: il conflitto di interessi è discusso nella sezione 7.
 
@@ -144,12 +147,13 @@ The prompts, sample details and stated limitations of each test are in [`studies
   <img alt="Two dot plots. Top, quality of delivered work versus the plain prompt: the first 8-task KernelBench round with a 20-minute cap is −25% (CI −43 to −7); the 33-task rerun is −7% (CI −25 to +11); Anthropic's rebuild is −2% at 20 minutes and 0% at 45; the 60-minute round is −4% (CI includes zero); nanoGPT on Opus and Sonnet and Nazir's test are 0%. Bottom, effort: turns +62% and time +42% on KernelBench at 20 minutes; +22% and +25% at 60 minutes; nanoGPT on Opus +19% turns (CI +8 to +29) and +1% median time; nanoGPT on Sonnet +4% turns; Nazir +15% turns and +42% time." src="analysis/figures/effects-light.svg">
 </picture>
 
-*The framed arm combines training-data framing with "no human reviews this output", except in Nazir's test, which uses the training framing only. Every value is in [`analysis/results.md`](analysis/results.md), with its source row.*
+*The framed arm combines training-data framing with "no human reviews this output", except in Nazir's test, which uses the training framing only. Every value is in [`analysis/results.md`](analysis/results.md), with its source row. The first round's relative interval (−43% to −7%) comes from a figure caption in the post; the body text gives the interval in points (−39.6 to −6.2).*
 
 **Quality (RQ1).**
 - **The drop.** One measurement shows a clear one: DU-A's first round, 8 KernelBench tasks, 20-minute cap.
   - fast_1 fell from 0.92 to 0.69, −22.9 points paired, 95% CI [−39.6, −6.2].
   - fast_1 counts a session only if the kernel compiles, stays correct on fresh inputs, and beats PyTorch.
+  - Counted other ways, the same round gives 0.88 vs 0.73 pooling sessions, and 0.87 vs 0.75 among sessions that finished before the cutoff.
 - **Same author, 33 tasks.** On mostly new tasks the gap was −7% (CI [−25%, +11%]).
 - **Same author, 60-minute round.** The four prompts scored 0.89 to 0.93, and "all confidence intervals for differences from plain included zero".
 - **Anthropic's rebuild.** 96 vs 94 of 100 sessions passed at 20 minutes, and 98 vs 98 at 45 minutes.
@@ -159,7 +163,7 @@ The prompts, sample details and stated limitations of each test are in [`studies
 - KernelBench, 20 minutes: +62% turns and +42% wall-clock time. Cutoffs went from 5% to 39% of sessions (Fisher p = 0.019).
 - KernelBench, 60 minutes: +25% time and +22% turns.
 - nanoGPT: +0.9 turns, CI [+0.4, +1.4], with median time unchanged.
-- Anthropic's rebuild: 36 of 100 sessions cut off, against 21 with the plain prompt.
+- Anthropic's rebuild: 36 of 100 sessions cut off, against 21 with the plain prompt. The comment gives these counts before it says "When we rebuilt your setup". That they come from the rebuild, at 20 minutes, is inferred from "of 100", since DU-A ran three sessions per task per prompt.
 
 On Sonnet 5.5 the results split:
 - Nazir measured +41% time, +15% turns and +35% output tokens, with 4 runs per arm and the training framing only.
@@ -220,20 +224,32 @@ Three weaknesses are shared, and they matter more than any single score:
 | The same holds for Sonnet 5.5 | NAZ (yes, n = 4), DU-B nanoGPT (CI includes 0) | **Low** | Small samples, inconsistent |
 | With a binding time cap, measured quality drops | DU-A first round (yes), DU-A rerun (CI includes 0), ANT-HN (96 vs 94) | **Low** | Did not replicate; first round had only 8 tasks |
 | With enough time, quality does not differ | DU-B 60 min, ANT-HN 45 min, nanoGPT, NAZ | **Low** | Imprecise; ceiling effects (easy tasks, and 22 of 28 architectures always pass) |
-| Claude intentionally degrades ML research work | None | **Not supported** | No test measures intent; the only quality drop is explained by sessions cut off by the time limit |
+| Claude intentionally degrades ML research work | None | **Not supported** | No test measures intent; the only quality drop did not replicate |
 
-### 4.2 How a time cap turns caution into "worse work"
+### 4.2 The time cap explains part of the drop, not all of it
 
-A fixed time budget turns extra effort into failure.
+**The mechanism.** A fixed time budget turns extra effort into failure.
+- In DU-A's first round, a session that ran out of time scored zero unless it had already saved a passing kernel.
+- The framed sessions took more turns, so more of them hit the cap: 39% against 5%.
 
-- **Scoring.** In DU-A's first round, a session that ran out of time scored zero unless it had already saved a passing kernel.
-- **Who hit the cap.** The framed sessions took more turns, so more of them hit the cap.
-- **What was cut off.** Five of the seven no-review sessions cut off at 20 minutes had already saved a passing kernel. The author found them "mid-optimisation when the clock ran out".
-- **Effect of more time.** Raising the budget to 45 or 60 minutes closed the gap in both the author's rerun and Anthropic's rebuild.
+**Evidence that the cap matters:**
+- Five of the seven no-review sessions cut off at 20 minutes had already saved a passing kernel. The author found them "mid-optimisation when the clock ran out".
+- Raising the budget to 45 or 60 minutes closed the gap, in both the author's rerun and Anthropic's rebuild.
+- Anthropic reports that, excluding timed-out sessions, all three prompts scored 97-100%.
 
-The headline number, a 25% drop, therefore measures how the framing interacts with a 20-minute clock more than the quality of the code.
+**Evidence that it is not the whole story:**
+- In DU-A's own first round, the sessions that finished before the cutoff still scored 0.87 against 0.75.
+- The author splits the 23-point gap three ways:
+  - "about 38% is the choice to weight every task equally"
+  - "about 11% is the time cap"
+  - "roughly half remains among sessions that finished inside it"
 
-This matters beyond the controversy. An agent that works longer under a deadline delivers less, and from the outside that can look like sabotage. Any evaluation with one fixed budget can produce this pattern.
+  The author adds that "none of those three pieces is well determined" at that sample size.
+- DU-B adds that completion rates differed by prompt, so the finished-only comparison "cannot isolate how much the cutoff contributed".
+
+**Reading.** The 25% headline mixes three things: task weighting, the cutoff, and a residual gap among finished sessions, all on 8 tasks. That residual did not hold up in the larger runs. Anthropic reads the whole gap as an effect of the time limit, and the data support that only in part.
+
+**Beyond this controversy.** The lesson does not depend on the exact split. Under a fixed deadline, an agent that works longer delivers less, and from the outside that can look like sabotage. Any evaluation with a single budget can produce this pattern.
 
 ### 4.3 What the evidence does not cover
 
@@ -264,7 +280,12 @@ This matters beyond the controversy. An agent that works longer under a deadline
 ## 6. Threats to the validity of this review
 
 - **Speed over completeness.** This is a nine-day rapid review. Tests posted only on X, or in languages other than English, may be missing. X posts were read only through the press. The two posts on xinyadu.github.io changed during the week (one page had 37 saved versions on 28 November, per maccus.fr), and the review uses the versions read on 2 December.
-- **Secondary readings.** Very long pages and threads were read partly through model summaries. Every number used in the synthesis comes from a verbatim reading, and the parts read only through summaries are marked in [`LOG.md`](LOG.md).
+- **Secondary readings.** The pages were first read by model subagents. On 2 December the cited pages were downloaded again, and [`analysis/check_quotes.py`](analysis/check_quotes.py) checked every quote in `data/` against them:
+  - 102 quotes were found verbatim; the result is in [`analysis/quote-check.csv`](analysis/quote-check.csv)
+  - 5 items are marked as paraphrases
+  - nine subagent paraphrases were found and replaced with the page's own words before this result
+  - X posts were checked only against the press pages that quote them
+  - long HN threads were read partly through summaries, and are used only to locate sources
 - **Inferred labels.** Some values exist only in image alt text, or have condition labels inferred from their order. They are flagged in the data, and none of them changes a conclusion.
 - **Small numbers.** With four tests, two of them from one lab, a single new result could move any of the "low" ratings.
 
@@ -272,7 +293,7 @@ This matters beyond the controversy. An agent that works longer under a deadline
 
 - **Tools.** Searching, page reading, extraction and drafting were done with Claude Code running Claude Opus 5.5, with subagents on Opus 5.5 and Sonnet 5.5, all made by Anthropic. Opus 5.5 is one of the models under review, and Anthropic is the company whose conduct is in question.
 - **Mitigations.**
-  - Every number and claim links to its primary source with a verbatim quote.
+  - Every number and claim links to its primary source with a quote, and a script checks each quote against the downloaded page.
   - Derived numbers are recomputed by a script.
   - Vendor statements are attributed and kept apart from test results.
   - The repository author checks a random sample of 20 extracted items against the sources ([`data/spot-check.csv`](data/spot-check.csv); status in [`LOG.md`](LOG.md)).
@@ -282,7 +303,10 @@ This matters beyond the controversy. An agent that works longer under a deadline
 ```bash
 python3 analysis/derive.py                                        # tables, stdlib only
 uv run --with matplotlib==3.11.2 python analysis/derive.py --figure  # tables + figure
+python3 -I analysis/check_quotes.py --pages /path/to/downloaded/pages # quote check
 ```
+
+The quote check needs the cited pages saved locally as `<SOURCE-ID>.html`, plus `ANT-HN.json` (the HN API response) and `ANT-OPUS55-SC.txt` (the system card PDF converted with `pdftotext`). The pages are not in the repository.
 
 No study published per-session data, so the script recomputes only derived numbers (relative changes, differences, totals) and checks them against what the sources state. 9 of 10 match. The tenth is the DU-B session total, 855 stated against 600 itemized, which is reported as a discrepancy.
 
@@ -299,6 +323,8 @@ data/claims.csv         statements and discrepancies, with quotes
 data/risk_of_bias.csv   ten-item appraisal per test
 data/spot-check.csv     random sample for the author's check
 analysis/derive.py      derived numbers, consistency checks, figure
+analysis/check_quotes.py  checks every quote against the downloaded pages
+analysis/quote-check.csv  result of the quote check
 analysis/results.md     generated tables
 analysis/figures/       generated figure (light and dark)
 post/                   LinkedIn post, first comment, and notes on what this review changes
@@ -306,4 +332,4 @@ post/                   LinkedIn post, first comment, and notes on what this rev
 
 ## 10. Licence
 
-The code is under the MIT licence ([`LICENSE`](LICENSE)). The text and the extracted data are under CC BY 4.0. Quotes from third-party pages are short excerpts for review and criticism, and remain their authors' work. Third-party pages are not copied into the repository.
+MIT licence ([`LICENSE`](LICENSE)). Quotes from third-party pages are short excerpts for review and criticism, and remain their authors' work. Third-party pages are not copied into the repository.

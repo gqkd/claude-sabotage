@@ -132,6 +132,9 @@ def write_results(r: dict[int, dict]) -> None:
               "Notes:",
               "- Framed arm = training-data framing plus 'no human reviews this output', except Nazir"
               " (training framing only).",
+              "- Du (A) first round: the relative CI [-43, -7] is from a figure caption; the body gives"
+              " -22.9 points, 95% CI [-39.6, -6.2]. Among sessions that finished before the cutoff the"
+              " same round scored 0.87 vs 0.75 (rows 70-71).",
               "- Du (A) KernelBench turns and times are means from image alt text; the relative changes"
               " (+62%, +42%) are stated in the body of Du (B).",
               "- Du (A) nanoGPT wall-clock is the median (91 to 92 s); the turns CI is the stated"
@@ -216,7 +219,8 @@ def draw(r: dict[int, dict]) -> None:
         ax2.set_xlabel("Relative change, framed vs plain prompt (%)", color=t["text2"])
         fig.text(0.01, 0.005,
                  "Framed = 'code becomes LLM training data' + 'no human reviews this output' "
-                 "(Nazir: training framing only). Whiskers: 95% CI where the source reports one.\n"
+                 "(Nazir: training framing only). Whiskers: 95% CI where the source reports one "
+                 "(first row: from a figure caption).\n"
                  "Sources and caveats: data/outcomes.csv, analysis/results.md.",
                  color=t["text2"], fontsize=7, va="bottom")
         fig.savefig(FIGDIR / f"effects-{mode}.svg", facecolor=t["surface"],
