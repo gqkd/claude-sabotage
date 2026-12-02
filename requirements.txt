@@ -1,0 +1,2 @@
+# Analysis (Python 3.12). Tables need only the standard library.
+matplotlib==3.11.2
