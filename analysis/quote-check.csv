@@ -140,6 +140,10 @@ claims.csv,C38,XINYA16,found,THENEWSTACK,"On our data I'd be careful with the wo
 claims.csv,C39,MASAD,found,THENEWSTACK,I was honestly skeptical of the “Claude sabotage” claims but the data is in and it looks r
 claims.csv,C40,THENEWSTACK,found,THENEWSTACK,"Du has since retitled the post, removing the word “sabotage.”"
 claims.csv,C41,ANT-FALLBACK-DOCS,found,ANT-FALLBACK-DOCS,"the request could help with the development of competing AI models, which is restricted un"
+claims.csv,C42,LIT-KIRK26,found,LIT-KIRK26,"We apply two complementary evaluations to four Claude models (Mythos Preview, Opus 4.7 Pre"
+claims.csv,C43,LIT-GAN26,found,LIT-GAN26,"the best performance was an AUROC of 0.77 and a top-1 fix rate of 42%, achieved by Gemini "
+claims.csv,C44,DU-A,found,DU-A,"Anthropic, Claude Opus 5.5 System Card, §1.5, p.13. Safeguards cover ""kernel development o"
+claims.csv,C45,ANT-OPUS55-SC,found,ANT-OPUS55-SC,"We sampled 991 transcripts from multiple snapshots of Claude Opus 5.5, including the final"
 coverage.csv,DECODER:quote_covers,DECODER,found,DECODER,"Xinya Du, a computer science professor at the University of Texas at Dallas, put the claim"
 coverage.csv,DECODER:quote_drop,DECODER,found,DECODER,Quality on an optimization task dropped 25 percent in the first run.
 coverage.csv,DECODER:quote_rerun,DECODER,found,DECODER,"But in a larger follow-up run, the gap shrank to a small, statistically insignificant diff"

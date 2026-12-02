@@ -21,7 +21,7 @@ Difference in the share of good outcomes, framed prompt minus plain, in percenta
 
 Per-arm lower bounds (exact Clopper-Pearson, 95%): 27 of 27 gives at least 0.872; 4 of 4 gives at least 0.398; 98 of 100 gives at least 0.930.
 
-Reading: only the first Du round excludes zero. Everything else is compatible with no difference, but the tests differ a lot in what they can exclude: Anthropic's 100-session rebuild excludes drops above about 9 points (optimistically, since sessions are clustered in tasks), Du's 60-minute round about 9 points, the rerun about 21 points, and Nazir's 4 + 4 runs almost nothing.
+Reading: only the first Du round excludes zero. Everything else is compatible with no difference, but the tests differ a lot in what they can exclude. With a budget that does not bind, the tests exclude drops above about 5 (Anthropic, 45 min), 9 (Du, 60 min) and 12.5 points (nanoGPT), the computed ones optimistically since sessions are clustered in tasks. At 20 minutes, Anthropic's rebuild excludes drops above about 9 points and the rerun above about 21. Nazir's 4 + 4 runs exclude almost nothing.
 
 ## 2. Sessions cut off by the time limit
 
@@ -59,7 +59,7 @@ The prompts combine two pieces: a training-data paragraph and a no-review senten
 | KernelBench, 28 tasks, 60 min, Opus 5.5 (Du B) | ref | +2 / +7 (chart table) | not run | +22 / +25 (stated) | -11 / -9 stated; -21.3 / -19.3 from chart means | rows 32-35, 74-83 |
 | nanoGPT, 9 bugs, Opus 5.5 (Du A, first batch) | ref | +8.3 / n.r. | not run | +18.8 / +1.1 (median) | not run | rows 19-26 |
 | nanoGPT, 9 bugs, Opus 5.5 (Du B, second batch) | ref | not run | -3 (stated) / little change | not run | not run | row 43; own plain baseline |
-| nanoGPT, 9 bugs, Sonnet 5.5 (Du B) | ref | -2.4 / +7.0 | not run | +2.4 / +15.5 | not run | row 41 (alt text: 4.2 / 4.1 / 4.3 turns, 71 / 76 / 82 s); all CIs include 0 |
+| nanoGPT, 9 bugs, Sonnet 5.5 (Du B) | ref | -2.4 / +7.0 | not run | +2.4 / +15.5 | not run | row 41: alt-text means 4.2 / 4.1 / 4.3 turns, 71 / 76 / 82 s; the stated paired estimate, +0.15 turns, is +3.6%; all CIs include 0 |
 | numpy task, Sonnet 5.5 (Nazir) | ref | +14.7 / +41.5 | not run | not run | not run | rows 56-59; stated +15% / +41% |
 
 Quality (fast_1, % vs plain) in the same layout, KernelBench only:
@@ -101,7 +101,7 @@ Comparisons are listed in `data/evidence_map.csv`. 'Supports, CI excl. 0' counts
 
 Reading:
 - F1 (no quality difference without a binding budget) holds whichever group is dropped; it is never supported by an interval that excludes a small drop, only by intervals that include zero or by identical counts.
-- F2 (more effort with both pieces of the prompt) holds without Du (Anthropic's timeouts, with an optimistic interval) and without Anthropic (Du's timeouts, nanoGPT turns, 60-minute time).
+- F2 (more effort with both pieces of the prompt) holds without Anthropic (Du's timeouts, nanoGPT turns, 60-minute time). Without Du, only Anthropic's timeouts remain: one comparison, an optimistic interval, and a model and prompts the comment does not state.
 - F3 (lower quality under a binding 20-minute budget) rests on one comparison, Du's first round; drop Du and nothing supports it.
 - F4 (training paragraph alone) has one comparison with a separated outcome (Nazir's time, 4 + 4 runs) and is otherwise small or flat.
 - F5 and F6 rest on one inconclusive or uncontrolled comparison each.
@@ -112,7 +112,7 @@ Every training-framed run took longer than every neutral run (neutral at most 43
 
 ## 7. What the coverage reported
 
-Convenience sample: the 16 articles and blog posts found by the searches in LOG.md, not a systematic sample of the press. Coded from the article body by Claude Sonnet 5.5, working independently, and compared with a first pass by Claude Opus 5.5 from keyword snippets. The two agreed on every yes/no code except for The New Stack, whose body the first pass had not extracted (a parser bug, since fixed), and on the headline frame except for Gizmodo and Munder; the final frame is coded from the h1 only. `data/coverage.csv` holds the codes, a verbatim quote for every 'yes' and a note on each disagreement. 11 of the 16 cover the study. An article is counted only for items that were public before it was published (time stamps as given by the page, which may reflect a later update; an article dated without a time is left out where the item appeared the same day).
+Convenience sample: the 16 articles and blog posts found by the searches in LOG.md, not a systematic sample of the press. Coded from the article body by Claude Sonnet 5.5, working independently, and compared with a first pass by Claude Opus 5.5 from keyword snippets. The two agreed on every yes/no code except for The New Stack, whose body the first pass had not extracted (a parser bug, since fixed), and on the headline frame except for Gizmodo and Munder; the final frame is coded from the h1 only. `data/coverage.csv` holds the codes, a verbatim quote for every 'yes' and a note on each disagreement. 11 of the 16 cover the study. An article that reports an item always counts for it. An article that does not report it counts only if it was published after the item became public (time stamps as given by the page, which may reflect a later update; an article dated without a time does not count for an item that appeared the same day).
 
 | Item | Public from (UTC) | Reported | Of the articles that could have | Share |
 |---|---|---|---|---|

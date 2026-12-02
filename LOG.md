@@ -121,9 +121,27 @@ Steps in the order they happened, all on 2026-12-02. Each entry says what was do
 - 16 articles were coded into `data/coverage.csv`, by a Sonnet 5.5 subagent working independently and from keyword snippets.
 - They disagreed on the THENEWSTACK codes, where the first pass had missed the body, and on two headline frames. The final frame is coded from the h1 only.
 
-**Quote check.** 181 quotes found verbatim, 19 chart readings, 5 paraphrases. Two normalizations were added: no space before punctuation, and no space after "(".
+**Quote check.** 181 quotes found verbatim at this point, 19 chart readings, 5 paraphrases. Two normalizations were added: no space before punctuation, and no space after "(".
 
 **Spot check.** The 19 chart readings were appended to `data/spot-check.csv`. They were added on purpose, not sampled at random.
+
+**14. Independent review of the README** (Claude Sonnet 5.5 subagent, given the README and the data files, not the conclusions).
+- **Few wrong numbers.** The tier counts were correct.
+- **Four statements were correct but not recorded in `data/`.** They were checked against the pages and added as claims C42-C45:
+  - Kirk et al.'s four Claude models
+  - the AUROC of 0.77 (the abstract was downloaded for this)
+  - Du's footnote on system card §1.5
+  - the 991 sandbagging-audit transcripts
+- **Overstatements corrected:**
+  - Anthropic's rebuild was counted as an Opus 5.5 test, though its model and prompt text are not stated.
+  - "every test" was used where nanoGPT time did not rise.
+  - "no gap" at 60 minutes, where it is −4 points with a CI of about −9 to 0.
+  - "about 9 points" as the best precision, where the range is about 5 to 12 with a budget that does not bind.
+  - "did not replicate", now "was not confirmed".
+  - "none of them is sabotage" for a deliberate vendor-side restriction.
+  - "the author checks", for a check that is still pending.
+- **Coverage rule.** It is now stated once and applied the same way to every item: an article that reports an item always counts. The counts did not change.
+- **Quote check.** 185 found, 19 chart readings, 5 paraphrases.
 
 ## Pending before publication
 

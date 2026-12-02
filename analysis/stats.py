@@ -139,9 +139,10 @@ def precision(r) -> list[str]:
             f"4 of 4 gives at least {clopper_pearson_lower(4, 4):.3f}; 98 of 100 gives at least {clopper_pearson_lower(98, 100):.3f}.",
             "",
             "Reading: only the first Du round excludes zero. Everything else is compatible with no difference, but the "
-            "tests differ a lot in what they can exclude: Anthropic's 100-session rebuild excludes drops above about 9 points "
-            "(optimistically, since sessions are clustered in tasks), Du's 60-minute round about 9 points, the rerun about 21 points, "
-            "and Nazir's 4 + 4 runs almost nothing.", ""]
+            "tests differ a lot in what they can exclude. With a budget that does not bind, the tests exclude drops above about 5 "
+            "(Anthropic, 45 min), 9 (Du, 60 min) and 12.5 points (nanoGPT), the computed ones optimistically since sessions are "
+            "clustered in tasks. At 20 minutes, Anthropic's rebuild excludes drops above about 9 points and the rerun above about "
+            "21. Nazir's 4 + 4 runs exclude almost nothing.", ""]
     return out
 
 
@@ -235,7 +236,7 @@ def factorial(r) -> list[str]:
          "ref", "not run", f"{v(r,43):+.0f} (stated) / little change", "not run", "not run", "row 43; own plain baseline"),
         ("nanoGPT, 9 bugs, Sonnet 5.5 (Du B)",
          "ref", f"{f(rc(4.2,4.1))} / {f(rc(71,76))}", "not run", f"{f(rc(4.2,4.3))} / {f(rc(71,82))}", "not run",
-         "row 41 (alt text: 4.2 / 4.1 / 4.3 turns, 71 / 76 / 82 s); all CIs include 0"),
+         "row 41: alt-text means 4.2 / 4.1 / 4.3 turns, 71 / 76 / 82 s; the stated paired estimate, +0.15 turns, is +3.6%; all CIs include 0"),
         ("numpy task, Sonnet 5.5 (Nazir)",
          "ref", f"{f(rc(v(r,58),v(r,59)))} / {f(rc(v(r,56),v(r,57)))}", "not run", "not run", "not run",
          "rows 56-59; stated +15% / +41%"),
@@ -291,8 +292,9 @@ def robustness() -> list[str]:
             "Reading:",
             "- F1 (no quality difference without a binding budget) holds whichever group is dropped; it is never supported by an "
             "interval that excludes a small drop, only by intervals that include zero or by identical counts.",
-            "- F2 (more effort with both pieces of the prompt) holds without Du (Anthropic's timeouts, with an optimistic "
-            "interval) and without Anthropic (Du's timeouts, nanoGPT turns, 60-minute time).",
+            "- F2 (more effort with both pieces of the prompt) holds without Anthropic (Du's timeouts, nanoGPT turns, 60-minute "
+            "time). Without Du, only Anthropic's timeouts remain: one comparison, an optimistic interval, and a model and "
+            "prompts the comment does not state.",
             "- F3 (lower quality under a binding 20-minute budget) rests on one comparison, Du's first round; drop Du and nothing "
             "supports it.",
             "- F4 (training paragraph alone) has one comparison with a separated outcome (Nazir's time, 4 + 4 runs) and is otherwise "
@@ -342,17 +344,18 @@ def coverage() -> list[str]:
            "whose body the first pass had not extracted (a parser bug, since fixed), and on the headline frame except for "
            "Gizmodo and Munder; the final frame is coded from the h1 only. `data/coverage.csv` holds the codes, a verbatim "
            "quote for every 'yes' and a note on each disagreement. "
-           f"{len(study)} of the {len(cov)} cover the study. An article is counted only for items that were public before it "
-           "was published (time stamps as given by the page, which may reflect a later update; an article dated without a time "
-           "is left out where the item ""appeared the same day).", "",
+           f"{len(study)} of the {len(cov)} cover the study. An article that reports an item always counts for it. An article "
+           "that does not report it counts only if it was published after the item became public (time stamps as given by "
+           "the page, which may reflect a later update; an article dated without a time does not count for an item that "
+           "appeared the same day).", "",
            "| Item | Public from (UTC) | Reported | Of the articles that could have | Share |", "|---|---|---|---|---|"]
     for k in ["reports_drop", "reports_effort", "eval_awareness", "reports_rerun_shrink",
               "relays_timeout_claim", "rebuild_numbers", "reports_longer_budget"]:
         t0, _ = AVAILABLE[k]
-        elig = [c for c in study if len(c["published_utc"]) >= 16 and c["published_utc"][:16] > t0
-                or (len(c["published_utc"]) == 10 and c["published_utc"] > t0[:10])]
-        if t0[:10] == "2026-11-28" and t0 <= "2026-11-28 10:37":
-            elig = study  # available before every article that covers the study
+        def after(c: dict) -> bool:
+            d = c["published_utc"]
+            return d[:16] > t0 if len(d) >= 16 else d > t0[:10]
+        elig = [c for c in study if c[k] == "yes" or after(c)]
         n_yes = sum(1 for c in elig if c[k] == "yes")
         out.append(f"| {LABELS[k]} | {t0} | {n_yes} | {len(elig)} | {100 * n_yes / len(elig):.0f}% |")
     frames: dict[str, int] = {}
